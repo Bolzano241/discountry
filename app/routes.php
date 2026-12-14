@@ -43,6 +43,7 @@ $routes = [
 
     // Cédric
     'proposer'          => ['PropositionController', 'ajouter'],
+    'moderation/propositions' => ['PropositionController', 'moderationListe'],
 
     // Mouhammed
 

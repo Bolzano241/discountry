@@ -43,4 +43,23 @@ class PropositionController extends Controller
             'types'   => (new TypeLieuModel())->lister(),
         ], titre: 'Proposer une pépite', css: 'proposer');
     }
+
+    // Espace modérateur : les pépites qui attendent une décision (?route=moderation/propositions)
+    public function moderationListe(): void
+    {
+        $this->exigerRole('moderateur', 'admin');
+
+        $modele = new LieuModel();
+        $pepites = $modele->listerEnAttente();
+
+        // Pour chaque pépite, on ajoute ses types et ses photos (méthodes d'Olivier)
+        foreach ($pepites as $i => $pepite) {
+            $pepites[$i]['types'] = $modele->listerTypes($pepite['id_lieu']);
+            $pepites[$i]['photos'] = $modele->listerPhotos($pepite['id_lieu']);
+        }
+
+        $this->afficher('proposition/moderation', [
+            'pepites' => $pepites,
+        ], titre: 'Pépites à valider', css: 'proposer');
+    }
 }

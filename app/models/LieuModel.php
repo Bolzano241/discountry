@@ -171,4 +171,18 @@ class LieuModel
         );
         $requete->execute(['chemin' => $chemin, 'id_lieu' => $idLieu, 'id_utilisateur' => $idUtilisateur]);
     }
+
+    // Les pépites qui attendent un modérateur, les plus anciennes d'abord
+    public function listerEnAttente(): array
+    {
+        return db()->query(
+            "SELECT l.id_lieu, l.nom, l.adresse, l.description, l.conseil, l.prix, l.horaires,
+                    v.nom AS ville, u.pseudo AS pseudo_proposeur
+             FROM lieu l
+             INNER JOIN ville v ON v.id_ville = l.id_ville
+             LEFT JOIN utilisateur u ON u.id_utilisateur = l.id_proposeur
+             WHERE l.decision = 'en_attente'
+             ORDER BY l.id_lieu"
+        )->fetchAll();
+    }
 }
