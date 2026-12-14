@@ -1,0 +1,27 @@
+Date : 14 décembre 2026
+Auteure : Patricia
+Branche : page-cgu
+Outil : Claude (Anthropic)
+Prompt : document « Discountry-Prompt-IA-Patricia-Contact-CGU-Mentions.docx » (rédigé par un coéquipier), envoyé avec le document de spécification et les diapos du rendez-vous client du 23 octobre 2026.
+Demande : écrire uniquement le front des pages Contact, CGU et Mentions légales (HTML/CSS, données en dur, sans back).
+Résultat : 3 vues PHP, 3 fichiers CSS, un bloc ajouté à la fin de style.css, un bloc ajouté à la fin de app.js, le logo de l'équipe.
+Vérifié : texte comparé au document de spécification, couleurs et polices comparées à style.css ; affichage des 3 pages contrôlé à 360, 768, 1024 et 1440 px.
+
+
+MESSAGES DE COMMIT (un commit par page, puis une pull request relue par un autre membre)
+-----------------------------------------------------------------------------
+Ajout des styles communs (en-tête de page, liens, focus, impression) à style.css
+Ajout du script d'aide du motif dans app.js (page Contact)
+Page Contact : raccourcis, formulaire désactivé, états erreur et confirmation (prompt IA, voir prompts.txt)
+Page CGU : 12 rubriques, sommaire latéral et mobile, rubriques masquables (prompt IA, voir prompts.txt)
+Page Mentions légales : éditeur, propriété intellectuelle, crédits (prompt IA, voir prompts.txt)
+
+
+POINTS À FAIRE VALIDER PAR L'ÉQUIPE (front)
+-----------------------------------------------------------------------------
+1. Nom de l'équipe : « 404 Studios », déjà appliqué dans les CGU et les mentions légales.
+2. Valeurs « À COMPLÉTER » des mentions légales : membres, responsable de la publication, e-mail, hébergeur.
+3. Interrupteurs $fonctionnalites des CGU : passer à true quand la fonctionnalité existe sur le site (par exemple les avis).
+4. Polices : les CGU disent qu'elles sont hébergées sur le site, alors que style.css parle de Google Fonts. À accorder avec l'en-tête.
+5. Noms des fichiers : mentions-legales (avec tiret). L'appel afficher('pages/mentions-legales', css: 'mentions-legales') doit utiliser le même nom.
+6. Logo : public/img/404-studios.png (fond transparent, 39px de large sur 20px de haut dans la page).
