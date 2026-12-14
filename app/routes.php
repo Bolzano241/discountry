@@ -18,6 +18,7 @@ $routes = [
     'accueil'           => ['AccueilController', 'index'],   // Maëlle
     'villes'            => ['VilleController', 'index'],     // Timothy
     'lieux'             => ['LieuController', 'index'],      // Olivier
+    'lieu'              => ['LieuController', 'voir'],       // Olivier - fiche individuelle
     'faq'               => ['FaqController', 'index'],
     'contact'           => ['ContactController', 'index'],   // Patricia
     'cgu'               => ['PageController', 'cgu'],        // Patricia
