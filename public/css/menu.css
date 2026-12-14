@@ -1,7 +1,8 @@
+
 /* ==============================
    MENU BURGER
    ============================== */
-
+ 
 .bouton-menu {
     display: flex;
     flex-direction: column;
@@ -14,7 +15,7 @@
     border: none;
     cursor: pointer;
 }
-
+ 
 .bouton-menu span {
     display: block;
     width: 100%;
@@ -22,12 +23,12 @@
     background-color: var(--couleur-blanc);
     border-radius: 2px;
 }
-
+ 
 /* Menu fermé sur mobile */
 .menu-principal {
     display: none;
 }
-
+ 
 /* Menu ouvert sur mobile */
 .menu-principal.menu-ouvert {
     display: flex;
@@ -35,17 +36,19 @@
     width: 100%;
     gap: var(--espacement);
 }
-
+ 
 /* ==============================
    VERSION ORDINATEUR
    ============================== */
-
+ 
 @media (min-width: 768px) {
     .bouton-menu {
         display: none;
     }
-
-    .menu-principal {
+ 
+    /* Le menu reste ouvert après un redimensionnement */
+    .menu-principal,
+    .menu-principal.menu-ouvert {
         display: flex;
         flex-direction: row;
         width: auto;
