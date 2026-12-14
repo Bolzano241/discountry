@@ -30,10 +30,10 @@ gantt
     Carte de la ville (explorer la carte) :2027-01-12, 2027-01-16
     section Olivier
     Fiche d'un lieu :2026-12-08, 2026-12-16
+    Liste des lieux avec filtres combinables :2026-12-11, 2026-12-16
+    Favoris  - ajouter / retirer un lieu :2027-01-04, 2027-01-07
     Noter et commenter un lieu :2027-01-04, 2027-01-07
-    Modérateur  - valider ou refuser les pépites :2027-01-06, 2027-01-10
     Modérateur  - traiter les revendications :2027-01-09, 2027-01-12
-    Admin  - journal de modération :2027-01-11, 2027-01-14
     Étoiles cliquables pour la note :2027-01-13, 2027-01-16
     section Patricia
     CGU et mentions légales lues en base :2026-12-08, 2026-12-11
@@ -44,11 +44,11 @@ gantt
     Espace commerçant  - ma fiche et les avis :2027-01-11, 2027-01-16
     section Cédric
     Proposer une pépite :2026-12-08, 2026-12-12
-    Liste des lieux avec filtres combinables :2026-12-11, 2026-12-16
-    Favoris  - ajouter / retirer un lieu :2027-01-04, 2027-01-07
+    Modérateur  - valider ou refuser les pépites :2027-01-04, 2027-01-07
     Admin  - gérer les lieux célèbres :2027-01-06, 2027-01-10
     Admin  - gérer les étiquettes :2027-01-09, 2027-01-12
-    Aperçu de la fiche pendant la proposition :2027-01-11, 2027-01-16
+    Admin  - journal de modération :2027-01-11, 2027-01-14
+    Aperçu de la fiche pendant la proposition :2027-01-13, 2027-01-16
     section Mouhammed
     Inscription :2026-12-08, 2026-12-11
     Connexion et déconnexion :2026-12-10, 2026-12-12
