@@ -75,3 +75,17 @@
     max-height: 250px;
     border-radius: var(--rayon-coins);
 }
+
+/* Les deux boutons Valider / Refuser côte à côte */
+.decision-pepite {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.decision-pepite select {
+    padding: 0.5rem;
+    border: 1px solid var(--couleur-marine);
+    border-radius: var(--rayon-coins);
+}

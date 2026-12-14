@@ -1,4 +1,4 @@
-<?php // Espace modérateur. Variable : $pepites (avec leurs types et leurs photos) ?>
+<?php // Espace modérateur. Variables : $pepites (avec leurs types et leurs photos), $motifs ?>
 <h1>Pépites à valider</h1>
 
 <?php if (empty($pepites)): ?>
@@ -36,6 +36,27 @@
             <?php if ($pepite['horaires']): ?>
                 <p><strong>Horaires :</strong> <?= e($pepite['horaires']) ?></p>
             <?php endif; ?>
+
+            <div class="decision-pepite">
+                <!-- Valider et refuser = formulaires POST avec jeton, jamais de simples liens -->
+                <form method="post" action="?route=moderation/propositions/valider">
+                    <?= champCsrf() ?>
+                    <input type="hidden" name="id" value="<?= e($pepite['id_lieu']) ?>">
+                    <button type="submit" class="bouton">Valider</button>
+                </form>
+
+                <form method="post" action="?route=moderation/propositions/refuser">
+                    <?= champCsrf() ?>
+                    <input type="hidden" name="id" value="<?= e($pepite['id_lieu']) ?>">
+                    <select name="motif" required>
+                        <option value="">Motif du refus</option>
+                        <?php foreach ($motifs as $motif): ?>
+                            <option value="<?= e($motif) ?>"><?= e($motif) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <button type="submit" class="bouton-danger">Refuser</button>
+                </form>
+            </div>
         </article>
     <?php endforeach; ?>
 <?php endif; ?>
