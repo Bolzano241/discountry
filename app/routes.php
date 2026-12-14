@@ -24,6 +24,7 @@ $routes = [
     'contact'           => ['ContactController', 'index'],   // Patricia
     'cgu'               => ['PageController', 'cgu'],        // Patricia
     'mentions-legales'  => ['PageController', 'mentionsLegales'], // Patricia
+    'connexion'         => ['CompteController', 'connexion'], // Mouhammed
 
     // --- Backoffice (chaque méthode commence par $this->exigerRole(...)) ------
     'admin/faq'           => ['FaqController', 'adminListe'],
