@@ -53,7 +53,7 @@ function db(): PDO
 
     if ($pdo === null) {
         $pdo = new PDO(
-            'mysql:host=' . BDD_HOTE . ';dbname=' . BDD_NOM . ';charset=utf8mb4',
+            'mysql:host=' . BDD_HOTE . ';port=' . (defined('BDD_PORT') ? BDD_PORT : 3306) . ';dbname=' . BDD_NOM . ';charset=utf8mb4',
             BDD_UTILISATEUR,
             BDD_MOT_DE_PASSE,
             [
