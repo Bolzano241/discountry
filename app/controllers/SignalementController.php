@@ -1,4 +1,3 @@
-
 <?php
 
 /**
@@ -9,9 +8,7 @@
 class SignalementController extends Controller
 {
     /**
-     * Formulaire pour signaler un lieu.
-     *
-     * Adresse : ?route=lieu/signaler&id=1
+     * Formulaire pour signaler un lieu ou une photo.
      */
     public function signaler(): void
     {
@@ -23,18 +20,42 @@ class SignalementController extends Controller
             $this->rediriger('accueil');
         }
 
-        // Récupération et vérification de l'identifiant du lieu.
+        // Récupération des identifiants.
         $idLieu = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+        $idPhoto = filter_input(INPUT_GET, 'photo', FILTER_VALIDATE_INT);
 
         if ($idLieu === false || $idLieu === null || $idLieu <= 0) {
             afficherErreur(404);
         }
 
+        if ($idPhoto === false || ($idPhoto !== null && $idPhoto <= 0)) {
+            afficherErreur(404);
+        }
+
         // Vérifier que le lieu existe et est visible.
-        $lieu = (new LieuModel())->trouverVisible($idLieu);
+        $lieuModel = new LieuModel();
+        $lieu = $lieuModel->trouverVisible($idLieu);
 
         if ($lieu === null) {
             afficherErreur(404);
+        }
+
+        // Vérifier que la photo existe et appartient au lieu.
+        $photo = null;
+
+        if ($idPhoto !== null) {
+            $photos = $lieuModel->listerPhotos($idLieu);
+
+            foreach ($photos as $photoLieu) {
+                if ((int) $photoLieu['id_photo'] === $idPhoto) {
+                    $photo = $photoLieu;
+                    break;
+                }
+            }
+
+            if ($photo === null) {
+                afficherErreur(404);
+            }
         }
 
         // Vérification du formulaire.
@@ -45,7 +66,7 @@ class SignalementController extends Controller
                 'motif' => $request->get('motif'),
                 'id_signaleur' => (int) $utilisateur['id_utilisateur'],
                 'id_lieu' => $idLieu,
-                'id_photo' => null,
+                'id_photo' => $idPhoto,
                 'id_auteur_avis' => null,
             ]);
 
@@ -59,6 +80,7 @@ class SignalementController extends Controller
         $this->afficher('signalement/formulaire', [
             'request' => $request,
             'lieu' => $lieu,
-        ], titre: 'Signaler un lieu');
+            'photo' => $photo,
+        ], titre: 'Signaler un contenu');
     }
 }
