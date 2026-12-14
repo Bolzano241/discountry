@@ -87,6 +87,7 @@ class LieuModel
     {
         $requete = db()->prepare(
             'SELECT
+                e.id_utilisateur,
                 e.note,
                 e.commentaire,
                 e.date_visite,
