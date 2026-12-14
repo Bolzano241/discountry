@@ -12,10 +12,10 @@
  * ailleurs dans public/css/style.css).
  */
 ?>
-<div class="page-connexion">
+<div class="page-compte">
 <div class="cx-ecran">
     <div class="cx-verre">
-        <div class="cx-form">
+        <div class="cx-form cx-form-connexion">
             <h1>Bon retour !</h1>
             <p class="cx-sous-titre">Connectez-vous pour proposer vos pépites et donner votre avis sur les lieux.</p>
 

@@ -1,19 +1,25 @@
 /* =========================================================================
-   Page de connexion — panneau de verre beige (thème verre).
-   Le fond, les polices (Rubik/IBM Plex Sans) et le header/footer en verre
-   viennent du gabarit commun (body.theme-verre, voir public/css/style.css
-   section 13, et l'appel $theme:'verre' dans CompteController::connexion()).
-   Ce fichier ne gère que la mise en page propre à cette page.
+   Pages de compte — connexion et inscription, même panneau de verre beige
+   (thème verre). Le fond, les polices (Rubik/IBM Plex Sans) et le
+   header/footer en verre viennent du gabarit commun (body.theme-verre, voir
+   public/css/style.css section 13, et l'appel $theme:'verre' dans
+   CompteController). Ce fichier ne gère que la mise en page propre à ces
+   deux pages.
 
-   Toutes les classes propres à la page sont préfixées "cx-" pour ne jamais
+   Toutes les classes propres aux pages sont préfixées "cx-" pour ne jamais
    entrer en conflit avec une classe du site (.entete, .carte, .pastille
    existent déjà dans style.css).
+
+   .cx-form-connexion et .cx-form-inscription distinguent les DEUX formulaires
+   pour : 1) des tailles différentes (l'inscription a plus de champs, donc
+   tout est un peu plus compact) ; 2) le glissement animé entre les deux
+   pages (section 13, view-transition-name).
    ========================================================================= */
 
 /* -------------------------------------------------------------------------
-   1. Variables propres à cette page (scopées à .page-connexion).
+   1. Variables propres à ces pages (scopées à .page-compte).
    ------------------------------------------------------------------------- */
-.page-connexion {
+.page-compte {
     --terracotta: #B74A38;
     --terracotta-fonce: #9C3D2D;
     --teal: #2F7370;
@@ -23,29 +29,29 @@
 }
 
 /* -------------------------------------------------------------------------
-   2. Réglages de base, scopés à la page
+   2. Réglages de base, scopés aux pages
    ------------------------------------------------------------------------- */
-.page-connexion * {
+.page-compte * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-.page-connexion a {
+.page-compte a {
     color: inherit;
 }
 
-.page-connexion :focus-visible {
+.page-compte :focus-visible {
     outline: 2px solid var(--teal);
     outline-offset: 3px;
 }
 
 /* -------------------------------------------------------------------------
    3. Bloc racine : remplit main (déjà "flex:1" dans style.css) et porte deux
-   des trois lueurs décoratives (la troisième est sur .cx-ecran, comme dans la
-   maquette). overflow:hidden les empêche de provoquer un défilement.
+   des trois lueurs décoratives (la troisième est sur .cx-ecran, comme dans
+   la maquette). overflow:hidden les empêche de provoquer un défilement.
    ------------------------------------------------------------------------- */
-.page-connexion {
+.page-compte {
     position: relative;
     overflow: hidden;
     display: flex;
@@ -58,8 +64,8 @@
     -webkit-font-smoothing: antialiased;
 }
 
-.page-connexion::before,
-.page-connexion::after {
+.page-compte::before,
+.page-compte::after {
     content: "";
     position: absolute;
     border-radius: 50%;
@@ -67,7 +73,7 @@
     pointer-events: none;
 }
 
-.page-connexion::before {
+.page-compte::before {
     width: 600px;
     height: 600px;
     left: 2%;
@@ -75,7 +81,7 @@
     background: rgba(225, 118, 100, .42);
 }
 
-.page-connexion::after {
+.page-compte::after {
     width: 640px;
     height: 640px;
     right: 4%;
@@ -109,12 +115,19 @@
     pointer-events: none;
 }
 
+@media (min-width: 1024px) {
+    .cx-ecran {
+        padding: 24px;
+    }
+}
+
 /* -------------------------------------------------------------------------
-   5. Panneau de verre
+   5. Panneau de verre — identique sur les deux pages. Seul l'ordre des
+   colonnes change (section 9, .cx-inscription .cx-carte).
    ------------------------------------------------------------------------- */
 .cx-verre {
     width: 100%;
-    max-width: 1060px;
+    max-width: 980px;
     display: grid;
     grid-template-columns: 1fr;
     border-radius: 28px;
@@ -135,12 +148,14 @@
 
 @media (min-width: 1024px) {
     .cx-verre {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        /* min-height, pas height : avec des erreurs, le panneau peut grandir. */
+        min-height: 560px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
 }
 
 /* -------------------------------------------------------------------------
-   6. Colonne formulaire
+   6. Colonne formulaire — commune aux deux pages.
    ------------------------------------------------------------------------- */
 .cx-form {
     padding: 36px 28px;
@@ -148,20 +163,20 @@
 
 @media (min-width: 1024px) {
     .cx-form {
-        padding: 52px 56px;
+        padding: 40px 48px;
         display: flex;
         flex-direction: column;
         justify-content: center;
     }
 
     .cx-form > * {
-        max-width: 380px;
+        max-width: 400px;
     }
 }
 
 /* Pas de couleur à forcer sur h1 : "h1,h2,h3{color:var(--couleur-marine)}" (global,
    style.css) donne déjà exactement le marine voulu ici — aucun conflit cette fois. */
-.page-connexion h1 {
+.page-compte h1 {
     font-family: var(--titre);
     font-weight: 500;
     font-size: 28px;
@@ -176,7 +191,7 @@
     max-width: 36ch;
 }
 
-.page-connexion form {
+.page-compte form {
     margin-top: 30px;
 }
 
@@ -184,9 +199,9 @@
     margin-bottom: 18px;
 }
 
-.page-connexion label {
+.page-compte label {
     /* Pas de ".champ" ici (on utilise .cx-champ) : aucune règle globale ne cible un
-       "label" tout seul, donc pas de font-weight à corriger cette fois. */
+       "label" tout seul, donc pas de font-weight à corriger. */
     display: block;
     font-size: 12.5px;
     color: rgba(30, 57, 86, .78);
@@ -197,7 +212,7 @@
     position: relative;
 }
 
-.page-connexion input {
+.page-compte input {
     width: 100%;
     height: 44px;
     padding: 0 14px;
@@ -211,17 +226,17 @@
     transition: border-color .2s, background .2s, box-shadow .2s;
 }
 
-.page-connexion input::placeholder {
+.page-compte input::placeholder {
     color: rgba(30, 57, 86, .40);
 }
 
-.page-connexion input:focus {
+.page-compte input:focus {
     border-color: var(--teal);
     background: #fff;
     box-shadow: 0 0 0 4px rgba(47, 115, 112, .14);
 }
 
-.page-connexion input[type="password"] {
+.page-compte input[type="password"] {
     padding-right: 44px;
 }
 
@@ -315,7 +330,7 @@
         animation-duration: 2.4s;
     }
 
-    .page-connexion * {
+    .page-compte * {
         transition: none !important;
     }
 }
@@ -344,6 +359,8 @@
    9. Carte photo (grand écran uniquement). La photo est directement le fond
    de la carte (couleurs naturelles, pas de teinte) ; le contenu est calé en
    bas, en blanc. Pas de logo ici : il est déjà dans la capsule du header.
+   Remplit toute la hauteur de sa colonne (min-height:0 + étirement de la
+   grille parente, pas de hauteur à deviner).
    ------------------------------------------------------------------------- */
 .cx-carte {
     display: none;
@@ -355,10 +372,18 @@
         flex-direction: column;
         justify-content: flex-end;
         position: relative;
-        min-height: 520px;
+        min-height: 0;
         border-radius: 20px;
         overflow: hidden;
         background: url('../../img/connexion/fourviere.jpg') 58% 30% / cover;
+    }
+
+    /* Inscription : la carte passe à gauche (les colonnes restent égales, déjà
+       fixées par .cx-verre ci-dessus), avec sa propre photo. */
+    .cx-inscription .cx-carte {
+        order: -1;
+        background-image: url('../../img/connexion/subsistances.jpg');
+        background-position: 50% 50%;
     }
 
     /* Dégradé marine depuis le bas, pour que le texte reste lisible sur la photo. */
@@ -401,9 +426,9 @@
 /* -------------------------------------------------------------------------
    10. Remplissage automatique du navigateur (garder les couleurs du thème clair)
    ------------------------------------------------------------------------- */
-.page-connexion input:-webkit-autofill,
-.page-connexion input:-webkit-autofill:hover,
-.page-connexion input:-webkit-autofill:focus {
+.page-compte input:-webkit-autofill,
+.page-compte input:-webkit-autofill:hover,
+.page-compte input:-webkit-autofill:focus {
     -webkit-text-fill-color: var(--couleur-marine);
     caret-color: var(--couleur-marine);
     -webkit-box-shadow: 0 0 0 1000px #FBF4EE inset;
@@ -450,7 +475,7 @@
 /* -------------------------------------------------------------------------
    12. Erreur sous un champ
    ------------------------------------------------------------------------- */
-.page-connexion input[aria-invalid="true"] {
+.page-compte input[aria-invalid="true"] {
     border-color: var(--erreur);
 }
 
@@ -467,4 +492,163 @@
     width: 14px;
     height: 14px;
     flex: 0 0 14px;
+}
+
+/* -------------------------------------------------------------------------
+   13. Inscription — formulaire plus dense (plus de champs à faire tenir)
+   ------------------------------------------------------------------------- */
+.cx-form-inscription .cx-champ {
+    margin-bottom: 10px;
+}
+
+.cx-form-inscription form {
+    margin-top: 16px;
+}
+
+.cx-form-inscription h1 {
+    font-size: 26px;
+}
+
+.cx-form-inscription .cx-sous-titre {
+    margin-top: 6px;
+    max-width: none;
+}
+
+.cx-form-inscription label {
+    margin-bottom: 6px;
+}
+
+.cx-form-inscription input {
+    height: 38px;
+}
+
+.cx-form-inscription .cx-oeil {
+    top: 2px;
+    width: 32px;
+    height: 32px;
+}
+
+.cx-aide {
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: rgba(30, 57, 86, .62);
+}
+
+/* Deux champs par ligne à partir de 600px (Prénom/Nom, Pseudo/E-mail, ...) */
+.cx-ligne2 {
+    display: grid;
+    gap: 0 12px;
+}
+
+@media (min-width: 600px) {
+    .cx-ligne2 {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.cx-cases {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin: 4px 0 12px;
+}
+
+.cx-case {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 12.5px;
+    color: rgba(30, 57, 86, .85);
+    line-height: 1.4;
+}
+
+.cx-case input {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    padding: 0;
+    margin: 0;
+    accent-color: var(--couleur-marine);
+}
+
+.cx-case a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--couleur-marine);
+}
+
+.cx-form-inscription .cx-bouton {
+    height: 42px;
+    margin-top: 2px;
+}
+
+.cx-form-inscription .cx-bas {
+    margin-top: 12px;
+}
+
+/* -------------------------------------------------------------------------
+   14. Glissement animé entre connexion et inscription (View Transitions,
+   deux vrais documents séparés — voir ?view-transition dans le head). Ne
+   change rien dans Firefox ou si l'utilisateur a désactivé les animations :
+   la navigation reste une navigation normale.
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+.entete {
+    view-transition-name: entete;
+}
+
+.cx-verre {
+    view-transition-name: panneau;
+}
+
+.cx-carte {
+    view-transition-name: carte;
+}
+
+.cx-form-connexion {
+    view-transition-name: form-connexion;
+}
+
+.cx-form-inscription {
+    view-transition-name: form-inscription;
+}
+
+::view-transition-group(carte) {
+    animation-duration: .65s;
+    animation-timing-function: cubic-bezier(.65, 0, .35, 1);
+}
+
+::view-transition-old(carte),
+::view-transition-new(carte) {
+    animation-duration: .65s;
+}
+
+/* Le formulaire qui part s'efface sur place ; l'autre apparaît une fois la carte passée. */
+::view-transition-old(form-connexion),
+::view-transition-old(form-inscription) {
+    animation: .22s ease-in both cx-sortie;
+}
+
+::view-transition-new(form-connexion),
+::view-transition-new(form-inscription) {
+    animation: .35s cubic-bezier(0, 0, .2, 1) .38s both cx-entree;
+}
+
+@keyframes cx-sortie {
+    to {
+        opacity: 0;
+        transform: scale(.985);
+    }
+}
+
+@keyframes cx-entree {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
 }
