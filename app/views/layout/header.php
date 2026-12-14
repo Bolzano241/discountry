@@ -32,13 +32,28 @@
 <header class="entete">
     <div class="conteneur entete-contenu">
         <a href="?route=accueil" class="logo">Discountry</a>
-        <nav class="menu-principal">
+
+        <button
+            class="bouton-menu"
+            type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="menu-principal"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="menu-principal" id="menu-principal">
             <a href="?route=accueil">Accueil</a>
             <a href="?route=villes">Villes</a>
             <a href="?route=lieux">Lieux</a>
+
             <?php if ($utilisateur !== null && $utilisateur['code_role'] === 'admin'): ?>
                 <a href="?route=admin/faq">Backoffice</a>
             <?php endif; ?>
+
             <?php if ($utilisateur !== null): ?>
                 <span><?= e($utilisateur['pseudo']) ?></span>
             <?php endif; ?>
