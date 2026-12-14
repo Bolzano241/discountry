@@ -224,8 +224,10 @@ function lireMessages(): array
  * @param array       $donnees Variables données à la vue : ['questions' => …] crée $questions
  * @param string|null $titre   Texte de l'onglet du navigateur ("Discountry - FAQ")
  * @param string|null $css     Nom d'un fichier de public/css/pages/, sans ".css" (ex. "faq")
+ * @param string|null $theme   'sombre' pour le thème sombre (classe body.theme-sombre), ou null
+ * @param string|null $polices URL Google Fonts supplémentaire pour cette page, ou null
  */
-function rendreVue(string $vue, array $donnees = [], ?string $titre = null, ?string $css = null): void
+function rendreVue(string $vue, array $donnees = [], ?string $titre = null, ?string $css = null, ?string $theme = null, ?string $polices = null): void
 {
     // extract() transforme chaque clé du tableau en variable : ['questions' => …] -> $questions.
     // EXTR_SKIP : une donnée ne peut pas écraser une variable déjà présente ($vue, $titre…).
