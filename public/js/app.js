@@ -1,4 +1,17 @@
-// Fichier JavaScript réservé pour plus tard.
-// Pour l'instant, le site fonctionne sans JavaScript (l'accordéon FAQ utilise
-// <details>/<summary>, natif au navigateur). Ajoutez ici le JS de votre page,
-// avec addEventListener plutôt que des attributs onclick/onsubmit dans le HTML.
+const boutonMenu = document.querySelector('.bouton-menu');
+const menuPrincipal = document.querySelector('.menu-principal');
+
+if (boutonMenu && menuPrincipal) {
+    boutonMenu.addEventListener('click', () => {
+        const menuOuvert = boutonMenu.getAttribute('aria-expanded') === 'true';
+
+        boutonMenu.setAttribute('aria-expanded', !menuOuvert);
+
+        boutonMenu.setAttribute(
+            'aria-label',
+            menuOuvert ? 'Ouvrir le menu' : 'Fermer le menu'
+        );
+
+        menuPrincipal.classList.toggle('menu-ouvert');
+    });
+}

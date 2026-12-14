@@ -50,6 +50,7 @@
             <?php if ($utilisateur !== null && $utilisateur['code_role'] === 'admin'): ?>
                 <a href="?route=admin/faq">Backoffice</a>
             <?php endif; ?>
+
             <?php if ($utilisateur !== null): ?>
                 <span><?= e($utilisateur['pseudo']) ?></span>
             <?php else: ?>
