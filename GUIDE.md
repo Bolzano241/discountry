@@ -127,7 +127,7 @@ La répartition complète (qui fait quoi, dans quel ordre) est dans
 |---|---|---|---|---|
 | Maëlle | Accueil | `app/views/accueil/index.php` | `public/css/pages/accueil.css` | `?route=accueil` |
 | Timothy | Villes | `app/views/ville/index.php` | `public/css/pages/ville.css` | `?route=villes` |
-| Cédric | Lieux (liste) | `app/views/lieu/index.php` | `public/css/pages/lieu.css` | `?route=lieux` |
+| Olivier | Lieux | `app/views/lieu/index.php` | `public/css/pages/lieu.css` | `?route=lieux` |
 | Patricia | Contact | `app/views/contact/index.php` | `public/css/pages/contact.css` | `?route=contact` |
 | Patricia | CGU | `app/views/pages/cgu.php` | `public/css/pages/cgu.css` | `?route=cgu` |
 | Patricia | Mentions légales | `app/views/pages/mentions_legales.php` | `public/css/pages/mentions_legales.css` | `?route=mentions-legales` |

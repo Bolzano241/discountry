@@ -7,9 +7,9 @@ Le détail de chaque tâche est sur le Trello, une carte par tâche.
 |---|---|---|---|---|
 | **Maëlle** | Accueil<br>Recherche | Signaler | Signalements<br>Lieux à vérifier | Menu mobile |
 | **Timothy** | Liste des villes<br>Page d'une ville | Revendiquer un lieu | Villes et quartiers<br>Tableau de bord | Carte |
-| **Olivier** | Fiche d'un lieu | Avis | Valider les pépites<br>Revendications<br>Journal | Étoiles |
+| **Olivier** | Fiche d'un lieu<br>Liste des lieux | Avis<br>Favoris | Revendications | Étoiles |
 | **Patricia** | CGU et mentions | Contact | Modifier CGU / mentions<br>Messages de contact<br>Espace commerçant | Vérif du contact |
-| **Cédric** | Liste des lieux | Proposer une pépite<br>Favoris | Lieux célèbres<br>Étiquettes | Aperçu de la pépite |
+| **Cédric** | | Proposer une pépite | Valider les pépites<br>Journal<br>Lieux célèbres<br>Étiquettes | Aperçu de la pépite |
 | **Mouhammed** | Mon profil | Inscription<br>Connexion<br>Modifier le profil<br>Mot de passe oublié | Utilisateurs | Vérif de l'inscription |
 
 Tout le monde : les questions à trancher, les données de démo (2 villes chacun), les livrables.
