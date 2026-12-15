@@ -26,6 +26,7 @@ $routes = [
     'mentions-legales'  => ['PageController', 'mentionsLegales'], // Patricia
     'connexion'         => ['CompteController', 'connexion'], // Mouhammed
     'inscription'       => ['CompteController', 'inscription'], // Mouhammed
+    'deconnexion'       => ['CompteController', 'deconnexion'], // Mouhammed
 
     // --- Backoffice (chaque méthode commence par $this->exigerRole(...)) ------
     'admin/faq'           => ['FaqController', 'adminListe'],

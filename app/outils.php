@@ -88,8 +88,25 @@ function demarrerSession(): void
 
     // Refuse un identifiant de session inventé par un attaquant (fixation de session).
     ini_set('session.use_strict_mode', '1');
+    // Durée de vie des données de session sur le SERVEUR (différent du cookie envoyé au
+    // navigateur) : 7200 secondes = 2h. Écrit ici pour ne pas dépendre du php.ini de
+    // chaque membre. Si tu changes cette valeur pour un test, change aussi celle un peu
+    // plus bas (la comparaison avec "derniere_activite").
+    ini_set('session.gc_maxlifetime', '7200');
 
     session_start();
+
+    // Déconnexion automatique après 7200 secondes (2h) sans la moindre page visitée,
+    // même si l'onglet est resté ouvert (le cookie, lui, resterait valable plus longtemps).
+    if (
+        isset($_SESSION['id_utilisateur'], $_SESSION['derniere_activite'])
+        && (time() - $_SESSION['derniere_activite']) > 7200
+    ) {
+        deconnecter();
+        ajouterMessage('erreur', ConnexionRequest::SESSION_EXPIREE);
+    }
+
+    $_SESSION['derniere_activite'] = time();
 }
 
 /**
@@ -176,20 +193,46 @@ function champCsrf(): string
 }
 
 /**
- * Vérifie le jeton reçu avec le formulaire. S'il est absent ou faux : page 403 et arrêt.
- * Appelée automatiquement par Request (formulaires) et par Controller::exigerPost().
+ * Le jeton reçu avec le formulaire est-il le bon ?
+ *
+ * is_string() refuse un jeton envoyé sous forme de tableau (jeton_csrf[]=x) : sans ce
+ * test, hash_equals() recevrait un tableau et PHP déclencherait une erreur fatale au
+ * lieu d'un simple "faux".
  *
  * hash_equals compare en "temps constant" : un == classique s'arrête au premier
  * caractère différent, et un attaquant pourrait chronométrer les réponses pour deviner
  * le jeton caractère par caractère.
  */
-function verifierCsrf(): void
+function jetonCsrfValide(): bool
 {
     $jetonRecu = $_POST['jeton_csrf'] ?? '';
 
-    if (!is_string($jetonRecu) || !hash_equals(jetonCsrf(), $jetonRecu)) {
+    return is_string($jetonRecu) && hash_equals(jetonCsrf(), $jetonRecu);
+}
+
+/**
+ * Vérifie le jeton reçu avec le formulaire. S'il est absent ou faux : page 403 et arrêt.
+ * Appelée par Controller::exigerPost() (actions sans formulaire à valider, ex. supprimer).
+ * Les formulaires (classe Request) utilisent désormais jetonCsrfValide() directement :
+ * voir app/Request.php, qui réaffiche le formulaire au lieu d'une page 403 brute.
+ */
+function verifierCsrf(): void
+{
+    if (!jetonCsrfValide()) {
         afficherErreur(403, 'Formulaire expiré ou invalide. Rechargez la page et recommencez.');
     }
+}
+
+/** La route existe-t-elle dans app/routes.php ? Lit le fichier une seule fois. */
+function routeExiste(string $route): bool
+{
+    static $routes = null;
+
+    if ($routes === null) {
+        $routes = require __DIR__ . '/routes.php';
+    }
+
+    return isset($routes[$route]);
 }
 
 
