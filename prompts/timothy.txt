@@ -1,0 +1,6 @@
+2026-12-14 : Demande a l IA de m aider a ecrire la liste des villes (VilleModel, VilleController, vue et CSS en grille de cartes).
+2026-12-14 : Demande a l IA d appliquer aux pages Villes le style verre de la page de connexion (theme verre, panneaux, lueurs, polices).
+2026-12-14 : Demande a l IA de m aider a faire la page d une ville (route ville&id, lieux separes en celebres et pepites, quartiers, photos).
+2026-12-14 : Demande a l IA de faire defiler les photos : automatiquement sur le grand panneau de la ville, au survol de la souris sur les cartes (villes et lieux), dans js/ville.js.
+2026-12-14 : Demande a l IA de choisir des photos libres de droits sur Wikimedia Commons pour Paris, Lyon et leurs lieux, avec un script de telechargement et le SQL d insertion.
+2026-12-14 : Demande a l IA de refaire le grand panneau de la ville (photo en fond, nom en grand par-dessus, fleches pour changer de photo) et de mettre des fleches sur les cartes.
