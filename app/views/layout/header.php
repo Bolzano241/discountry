@@ -31,6 +31,7 @@
     <?php endif; ?>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
     <?php if ($css !== null): ?>
         <link rel="stylesheet" href="css/pages/<?= e($css) ?>.css">
     <?php endif; ?>
@@ -43,7 +44,21 @@
         <a href="?route=accueil" class="logo" aria-label="Discountry, accueil">
             <img src="img/logos/discountry-logo-nav.png" alt="Discountry">
         </a>
-        <nav class="menu-principal">
+
+        <!-- Bouton burger de Maëlle : visible seulement sur téléphone (voir css/menu.css et js/app.js) -->
+        <button
+            class="bouton-menu"
+            type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="menu-principal"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="menu-principal" id="menu-principal">
             <a href="?route=accueil"<?php if ($routeActuelle === 'accueil'): ?> aria-current="page"<?php endif; ?>>Accueil</a>
             <a href="?route=villes"<?php if ($routeActuelle === 'villes'): ?> aria-current="page"<?php endif; ?>>Villes</a>
             <a href="?route=lieux"<?php if ($routeActuelle === 'lieux'): ?> aria-current="page"<?php endif; ?>>Lieux</a>
