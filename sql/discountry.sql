@@ -107,6 +107,9 @@ CREATE TABLE utilisateur (
   email_verifie_le   DATETIME NULL,          -- NULL tant que l'e-mail n'est pas confirmé
   actif              BOOLEAN NOT NULL DEFAULT TRUE,  -- FALSE = compte fermé définitivement (ses avis restent, anonymisés)
   fin_suspension     DATETIME NULL,          -- NULL = pas suspendu ; date future = suspendu jusque-là
+  nb_echecs_connexion     SMALLINT UNSIGNED NOT NULL DEFAULT 0, -- mots de passe faux a la suite, remis a 0 des qu'une connexion reussit
+  dernier_echec_connexion DATETIME NULL,     -- heure du dernier mot de passe faux, pour calculer l'attente
+  derniere_connexion      DATETIME NULL,     -- derniere connexion reussie (remplie aussi a l'inscription) ; reperage des comptes inactifs depuis 3 ans (CGU)
   -- Mot de passe oublié : on stocke l'EMPREINTE du jeton (hash('sha256', ...)), pas le jeton.
   -- Même logique que le mot de passe : si la base fuit, les jetons volés sont inutilisables.
   jeton_reinit_hash  CHAR(64) NULL,

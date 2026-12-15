@@ -15,10 +15,13 @@ abstract class Controller
      *
      * Exemple :
      *   $this->afficher('faq/index', ['questions' => $questions], titre: 'FAQ', css: 'faq');
+     *
+     * $theme et $polices sont facultatifs, à utiliser en arguments nommés :
+     *   $this->afficher('compte/connexion', titre: 'Connexion', css: 'connexion', theme: 'sombre');
      */
-    protected function afficher(string $vue, array $donnees = [], ?string $titre = null, ?string $css = null): void
+    protected function afficher(string $vue, array $donnees = [], ?string $titre = null, ?string $css = null, ?string $theme = null, ?string $polices = null): void
     {
-        rendreVue($vue, $donnees, $titre, $css);
+        rendreVue($vue, $donnees, $titre, $css, $theme, $polices);
     }
 
     /**

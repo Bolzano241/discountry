@@ -22,6 +22,13 @@
 require __DIR__ . '/../app/config.php';
 require __DIR__ . '/../app/outils.php';
 
+// Interdit à N'IMPORTE QUEL site d'afficher nos pages dans une <iframe> cachée, pour
+// piéger un clic du visiteur (ex. un bouton invisible posé sur "Déconnexion").
+// Les deux en-têtes font la même chose : CSP est la version moderne, X-Frame-Options
+// est gardé pour les très vieux navigateurs qui ne connaissent pas encore CSP.
+header('X-Frame-Options: DENY');
+header("Content-Security-Policy: frame-ancestors 'none'");
+
 /**
  * Chargement automatique des classes : la première fois que PHP rencontre une classe
  * qu'il ne connaît pas (ex. "FaqModel"), il appelle cette fonction, qui cherche le
