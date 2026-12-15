@@ -1,4 +1,26 @@
-// Fichier JavaScript réservé pour plus tard.
-// Pour l'instant, le site fonctionne sans JavaScript (l'accordéon FAQ utilise
-// <details>/<summary>, natif au navigateur). Ajoutez ici le JS de votre page,
-// avec addEventListener plutôt que des attributs onclick/onsubmit dans le HTML.
+const boutonMenu = document.querySelector('.bouton-menu');
+const menuPrincipal = document.querySelector('.menu-principal');
+
+if (boutonMenu && menuPrincipal) {
+    boutonMenu.addEventListener('click', () => {
+        const menuOuvert = boutonMenu.getAttribute('aria-expanded') === 'true';
+
+        boutonMenu.setAttribute('aria-expanded', !menuOuvert);
+
+        boutonMenu.setAttribute(
+            'aria-label',
+            menuOuvert ? 'Ouvrir le menu' : 'Fermer le menu'
+        );
+
+        menuPrincipal.classList.toggle('menu-ouvert');
+    });
+}
+
+// Popups de messages flash (succès/erreur) : disparaissent seules après quelques
+// secondes, décalées pour ne pas s'empiler pile au même instant s'il y en a plusieurs.
+document.querySelectorAll('.message-flash').forEach((message, position) => {
+    setTimeout(() => {
+        message.classList.add('message-flash-disparait');
+        message.addEventListener('transitionend', () => message.remove(), { once: true });
+    }, 4000 + position * 300);
+});

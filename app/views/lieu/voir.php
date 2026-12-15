@@ -36,6 +36,7 @@
         </div>
     </header>
 
+    
     <section class="galerie-lieu" aria-label="Photos du lieu">
         <?php if (empty($photos)): ?>
             <p class="absence-donnee">Aucune photo disponible pour ce lieu.</p>
@@ -47,10 +48,18 @@
                         alt="<?= e($lieu['nom']) ?> - photo <?= $index + 1 ?>"
                         loading="<?= $index === 0 ? 'eager' : 'lazy' ?>"
                     >
+
+                    <a
+                        href="?route=lieu/signaler&id=<?= (int) $lieu['id_lieu'] ?>&photo=<?= (int) $photo['id_photo'] ?>"
+                        class="signaler-photo"
+                    >
+                        Signaler cette photo
+                    </a>
                 </figure>
             <?php endforeach; ?>
         <?php endif; ?>
     </section>
+
 
     <div class="fiche-lieu-contenu">
 

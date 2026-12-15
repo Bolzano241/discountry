@@ -31,6 +31,7 @@
     --rayon-coins: 10px;
     --largeur-max-page: 1100px;
     --espacement: 1rem;
+    --hauteur-entete: 92px; /* 80px de capsule + 12px de marge (72px sous 600px, section 3) */
 }
 
 /* -------------------------------------------------------------------------
@@ -46,6 +47,15 @@ body {
     color: var(--couleur-marine);
     font-family: var(--police-texte);
     line-height: 1.5;
+    /* Pied de page collé en bas même sur une page courte : body prend toute la hauteur
+       de l'écran, et main (ci-dessous, "flex:1") grandit pour pousser le footer. */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
 }
 
 h1, h2, h3 {
@@ -71,35 +81,124 @@ a:hover {
 }
 
 /* -------------------------------------------------------------------------
-   3. En-tête
+   3. En-tête — capsule de verre beige, identique sur tout le site (pages
+   normales comme thème verre : seul le fond de la PAGE change autour d'elle).
    ------------------------------------------------------------------------- */
 .entete {
-    background-color: var(--couleur-marine);
-    padding: var(--espacement) 0;
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+    height: 80px;
+    width: calc(100% - 32px);
+    max-width: 1240px;
+    margin: 12px auto 0;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(242, 226, 210, .55), rgba(234, 219, 203, .32));
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+    border: 1px solid rgba(255, 255, 255, .6);
+    box-shadow: 0 14px 36px -18px rgba(30, 57, 86, .35), inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 -1px 0 rgba(180, 150, 120, .15);
+}
+
+/* Navigateur sans le flou (rare) : fond beige plein, toujours lisible. */
+@supports not (backdrop-filter: blur(1px)) {
+    .entete {
+        background: #F1E4D7;
+    }
 }
 
 .entete-contenu {
-    display: flex;
-    flex-wrap: wrap; /* sur mobile, le menu passe à la ligne sous le logo */
+    height: 100%;
+    padding: 0 36px 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--espacement);
+    gap: 12px;
 }
 
 .logo {
-    font-family: var(--police-titres);
-    font-size: 1.5rem;
-    color: var(--couleur-blanc);
+    display: flex;
+    align-items: center;
+    height: 100%;
+    justify-self: start;
+}
+
+.logo img {
+    height: 66px;
+    width: auto;
+    display: block;
+    /* Ne doit jamais dépasser de la capsule (80px de haut). */
+    max-height: 100%;
 }
 
 .menu-principal {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacement);
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-weight: 500;
+    font-size: 14.5px;
 }
 
-.menu-principal a {
-    color: var(--couleur-blanc);
+.menu-principal a,
+.menu-principal .bouton-deconnexion {
+    color: var(--couleur-marine);
+}
+
+.menu-principal a:hover,
+.menu-principal .bouton-deconnexion:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* Lien de la page actuelle : souligné en permanence, pas seulement au survol. */
+.menu-principal a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--couleur-terracotta);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 7px;
+}
+
+.menu-principal a:focus-visible,
+.menu-principal .bouton-deconnexion:focus-visible {
+    outline: 2px solid var(--couleur-teal);
+    outline-offset: 3px;
+}
+
+/* Un <button> dans un <form> (déconnexion) stylé pour ressembler aux liens du menu
+   (voir header.php : jamais un simple lien pour une action qui modifie quelque chose). */
+.bouton-deconnexion {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .entete {
+        height: 64px;
+        top: 8px;
+        margin-top: 8px;
+        width: calc(100% - 16px);
+        border-radius: 16px;
+    }
+
+    .entete-contenu {
+        grid-template-columns: auto 1fr;
+        gap: 18px;
+        padding: 0 14px 0 8px;
+    }
+
+    .logo img {
+        height: 52px;
+    }
+
+    .menu-principal {
+        gap: 10px;
+        font-size: 13.5px;
+    }
 }
 
 /* -------------------------------------------------------------------------
@@ -108,7 +207,7 @@ a:hover {
 main.conteneur {
     padding-top: calc(var(--espacement) * 1.5);
     padding-bottom: calc(var(--espacement) * 2);
-    min-height: 60vh;
+    /* min-height:60vh supprimé : devenu inutile, body+main s'en chargent (voir plus haut). */
 }
 
 /* -------------------------------------------------------------------------
@@ -139,9 +238,16 @@ main.conteneur {
     color: var(--couleur-blanc);
 }
 
-.pied-contenu p {
+.signature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin: 0;
     font-size: 0.85rem;
+}
+
+.signature img {
+    height: 30px;
 }
 
 /* -------------------------------------------------------------------------
@@ -219,12 +325,34 @@ input[type="submit"]:hover {
 }
 
 /* -------------------------------------------------------------------------
-   8. Messages flash
+   8. Messages flash (petit popup flottant, pas une bannière dans la page)
    ------------------------------------------------------------------------- */
+.messages-flash {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: min(90vw, 420px);
+}
+
 .message-flash {
     padding: 0.75rem var(--espacement);
     border-radius: var(--rayon-coins);
-    margin-bottom: var(--espacement);
+    margin: 0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .18);
+    /* app.js ajoute "message-flash-disparait" avant de retirer l'élément : la
+       transition doit donc porter sur l'état normal, pas sur la classe. */
+    opacity: 1;
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+.message-flash-disparait {
+    opacity: 0;
+    transform: translateY(-8px);
 }
 
 .message-flash-succes {
@@ -303,9 +431,56 @@ input[type="submit"]:hover {
 /* -------------------------------------------------------------------------
    12. Grands écrans
    Une seule media query : le reste du fichier est pensé mobile d'abord.
+   (La capsule .entete a sa propre media query dédiée, section 3.)
    ------------------------------------------------------------------------- */
-@media (min-width: 768px) {
-    .entete-contenu {
-        flex-wrap: nowrap;
-    }
+/* Pour que les ancres (ex. le sommaire des CGU) ne tombent pas sous la capsule
+   collante : laisse 16px de respiration au-dessus de l'élément visé. Pas besoin de
+   media query ici : --hauteur-entete change déjà de valeur sous 600px (section 3). */
+html {
+    scroll-padding-top: calc(var(--hauteur-entete) + 16px);
+}
+
+/* -------------------------------------------------------------------------
+   13. Thème verre (body.theme-verre)
+   Activé avec $theme: 'verre' dans $this->afficher(...) (voir Controller.php) —
+   utilisé par la page de connexion. Remplace uniquement les couleurs du gabarit
+   commun ; chaque page garde sa propre mise en page (ex. public/css/pages/connexion.css).
+   ------------------------------------------------------------------------- */
+body.theme-verre {
+    color: var(--couleur-marine);
+    background: #F3E6DA;
+}
+
+body.theme-verre .pied-de-page {
+    background-color: transparent;
+    margin-top: 0;
+    border-top: 1px solid rgba(30, 57, 86, .10);
+    color: rgba(30, 57, 86, .7);
+}
+
+body.theme-verre .menu-pied a {
+    color: var(--couleur-marine);
+}
+
+/* main passe sous la capsule (marge négative = hauteur de la capsule) pour que les
+   lueurs décoratives de la page (voir connexion.css) apparaissent derrière elle,
+   floutées. Plus de largeur maximale : le fond doit occuper tout l'écran. */
+body.theme-verre main.conteneur {
+    max-width: none;
+    margin-top: calc(-1 * var(--hauteur-entete));
+    padding: var(--hauteur-entete) 0 0;
+}
+
+/* Messages flash : les couleurs pleines (teal/terracotta) tranchent mal sur un fond
+   clair et beige, on reprend l'esprit des teintes translucides de la connexion. */
+body.theme-verre .message-flash-succes {
+    background-color: rgba(47, 115, 112, .10);
+    border: 1px solid rgba(47, 115, 112, .35);
+    color: var(--couleur-marine);
+}
+
+body.theme-verre .message-flash-erreur {
+    background-color: rgba(183, 74, 56, .10);
+    border: 1px solid rgba(183, 74, 56, .35);
+    color: var(--couleur-marine);
 }
