@@ -1,0 +1,494 @@
+/* =========================================================================
+   PAGES VILLES (Timothy) : liste des villes et page d'une ville.
+
+   Meme style que les pages de compte de Mouhammed (connexion / inscription) :
+   - fond beige et en-tete en verre : body.theme-verre (style.css, section 13),
+     active par theme: 'verre' dans VilleController ;
+   - panneaux en verre beige, lueurs floues corail / teal,
+     polices Rubik et IBM Plex Sans, comme compte.css.
+   Le nom des villes est en DM Serif Display, la police des titres de la charte
+   (style.css) : elle donne l'allure d'un guide de voyage imprime.
+
+   Toutes les classes sont prefixees "vl-" pour ne jamais entrer en conflit
+   avec une classe d'une autre page (meme principe que "cx-" dans compte.css).
+   ========================================================================= */
+
+/* ---------- 1. Bloc racine : polices et lueurs decoratives ---------- */
+
+.page-villes {
+    --titre: 'Rubik', Arial, sans-serif;
+    --texte: 'IBM Plex Sans', Arial, sans-serif;
+    --nom-ville: var(--police-titres); /* DM Serif Display */
+
+    position: relative;
+    font-family: var(--texte);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Deux grosses taches de couleur tres floues. "fixed" : elles restent derriere
+   l'ecran entier pendant le defilement, sans bord coupe en bas de page. */
+.page-villes::before,
+.page-villes::after {
+    content: "";
+    position: fixed;
+    z-index: 0;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.page-villes::before {
+    width: 600px;
+    height: 600px;
+    left: -10%;
+    top: 40%;
+    background: rgba(225, 118, 100, .38); /* corail */
+}
+
+.page-villes::after {
+    width: 640px;
+    height: 640px;
+    right: -8%;
+    top: -10%;
+    background: rgba(47, 115, 112, .36); /* teal */
+}
+
+/* Le contenu passe au-dessus des lueurs, centre, avec une largeur maximale */
+.vl-contenu {
+    position: relative;
+    z-index: 1;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 16px 48px;
+}
+
+.page-villes h1,
+.page-villes h2,
+.page-villes h3 {
+    font-family: var(--titre);
+    font-weight: 500;
+    color: var(--couleur-marine);
+}
+
+/* ---------- 2. Le verre (repris de .cx-verre dans compte.css) ---------- */
+
+.vl-verre {
+    border-radius: 28px;
+    background: linear-gradient(145deg, rgba(244, 230, 216, .50), rgba(234, 219, 203, .26));
+    border: 1px solid rgba(255, 255, 255, .6);
+    -webkit-backdrop-filter: blur(30px) saturate(1.6);
+    backdrop-filter: blur(30px) saturate(1.6);
+    box-shadow: 0 40px 90px -40px rgba(30, 57, 86, .45),
+                inset 0 1px 0 rgba(255, 255, 255, .75),
+                inset 0 -1px 0 rgba(180, 150, 120, .18);
+}
+
+/* Navigateur sans le flou (rare) : fond beige plein, toujours lisible */
+@supports not (backdrop-filter: blur(1px)) {
+    .vl-verre {
+        background-color: #F1E4D7;
+    }
+}
+
+/* ---------- 3. Textes communs ---------- */
+
+.vl-entete {
+    padding: 32px 28px;
+    margin-bottom: 28px;
+}
+
+.vl-entete h1 {
+    margin: 0;
+    font-family: var(--nom-ville);
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.1;
+}
+
+.vl-sous-titre {
+    margin: 10px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(30, 57, 86, .72);
+    max-width: 60ch;
+}
+
+.vl-absence {
+    font-style: italic;
+    color: rgba(30, 57, 86, .72);
+}
+
+/* ---------- 4. Diaporama (anime par js/ville.js) ---------- */
+
+/* Le cadre : les photos sont empilees dedans, au meme endroit */
+.vl-diaporama {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--couleur-marine); /* visible le temps que la photo charge */
+}
+
+/* Toutes les photos sont invisibles (opacity 0)... */
+.vl-diapo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .8s ease; /* fondu entre deux photos */
+}
+
+/* ...sauf celle qui a la classe "vl-diapo-active" */
+.vl-diapo-active {
+    opacity: 1;
+}
+
+/* Degrade sombre en bas de la photo : le texte blanc reste lisible */
+.vl-hero-voile {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+        rgba(20, 38, 58, 0) 35%,
+        rgba(20, 38, 58, .45) 65%,
+        rgba(20, 38, 58, .85) 100%);
+    pointer-events: none;
+}
+
+/* Fleches rondes en verre, de chaque cote */
+.vl-fleche {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    padding: 0 0 4px;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .25);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #FFFFFF;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;               /* cachees : elles apparaissent au survol */
+    transition: opacity .25s, background .25s, transform .25s;
+}
+
+.vl-fleche:hover {
+    background: rgba(255, 255, 255, .45);
+    transform: scale(1.08);
+}
+
+.vl-fleche:focus-visible {
+    opacity: 1;
+    outline: 2px solid #FFFFFF;
+    outline-offset: 2px;
+}
+
+.vl-fleche-gauche { left: 14px; }
+.vl-fleche-droite { right: 14px; }
+
+.vl-diaporama:hover .vl-fleche {
+    opacity: 1;
+}
+
+/* Ecran tactile (pas de souris, donc pas de survol) : fleches toujours visibles */
+@media (hover: none) {
+    .vl-fleche {
+        opacity: 1;
+    }
+}
+
+/* Petits points en bas du grand panneau : un par photo */
+.vl-points {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    z-index: 3;
+    display: flex;
+    gap: 7px;
+}
+
+.vl-point {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .45);
+    transition: background .3s, width .3s;
+}
+
+.vl-point-actif {
+    width: 22px;            /* le point actif s'allonge en petite pilule */
+    border-radius: 4px;
+    background: #FFFFFF;
+}
+
+/* Petite etiquette "3 photos" sur les cartes qui en ont plusieurs */
+.vl-compteur {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(30, 57, 86, .65);
+    color: #FFFFFF;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+/* Lien invisible qui couvre la photo : cliquer sur la photo ouvre la fiche */
+.vl-lien-photo {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+/* ---------- 5. Page d'une ville : le grand panneau ---------- */
+
+.vl-retour {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-weight: 500;
+    color: var(--couleur-marine);
+}
+
+.vl-hero {
+    padding: 10px;
+    margin-bottom: 40px;
+}
+
+/* Le cadre photo : grand, il occupe presque tout l'ecran */
+.vl-hero-cadre {
+    height: 72vh;
+    min-height: 460px;
+    max-height: 760px;
+    border-radius: 20px;
+}
+
+/* Le texte, pose en bas a gauche de la photo */
+.vl-hero-texte {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 28px 24px 56px; /* place en bas pour les points */
+    color: #FFFFFF;
+    pointer-events: none; /* les clics passent aux fleches */
+}
+
+.vl-hero-region {
+    display: block;
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .85);
+}
+
+/* Le nom de la ville : grand, en serif elegante, avec une ombre douce */
+.page-villes .vl-hero-nom {
+    margin: 0;
+    font-family: var(--nom-ville);
+    font-weight: 400;
+    font-size: clamp(56px, 11vw, 120px); /* s'adapte a la largeur de l'ecran */
+    line-height: .95;
+    letter-spacing: -.01em;
+    color: #FFFFFF;
+    text-shadow: 0 6px 30px rgba(0, 0, 0, .35);
+}
+
+.vl-hero-description {
+    max-width: 58ch;
+    margin: 14px 0 0;
+    font-size: 16px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, .9);
+}
+
+/* Chiffres cles : pastilles en verre clair, sur la photo */
+.vl-chiffres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 0;
+}
+
+.vl-chiffres span {
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .18);
+    border: 1px solid rgba(255, 255, 255, .45);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ---------- 6. Cartes (villes et lieux) ---------- */
+
+.vl-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.vl-grille-villes {
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+}
+
+.vl-grille-lieux {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+.vl-carte {
+    padding: 10px; /* comme le panneau de connexion : la photo flotte dans le verre */
+    transition: transform .2s, box-shadow .2s;
+}
+
+.vl-carte:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 46px 90px -36px rgba(30, 57, 86, .55),
+                inset 0 1px 0 rgba(255, 255, 255, .75);
+}
+
+.vl-photo {
+    display: block;
+    width: 100%;
+    height: 190px;
+    border-radius: 20px;
+}
+
+.vl-photo-ville {
+    height: 300px;
+}
+
+.vl-photo-absente {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, .45);
+    color: rgba(30, 57, 86, .6);
+    font-size: 14px;
+}
+
+/* Nom de la ville pose sur sa photo, en bas a gauche */
+.vl-nom-sur-photo {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px 22px;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.vl-nom-sur-photo:hover {
+    text-decoration: none;
+}
+
+.vl-nom-ville {
+    font-family: var(--nom-ville);
+    font-size: 52px;
+    line-height: 1;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, .35);
+}
+
+.vl-carte-texte {
+    display: block;
+    padding: 16px 12px 12px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.vl-carte-texte:hover {
+    text-decoration: none;
+}
+
+.vl-carte h3 {
+    margin: 10px 0 4px;
+    font-size: 18px;
+}
+
+.vl-carte-texte:hover h3,
+.vl-carte-texte:hover .vl-nombre {
+    color: var(--couleur-terracotta);
+}
+
+.vl-description {
+    margin: 0 0 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(30, 57, 86, .8);
+}
+
+.vl-nombre {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--couleur-terracotta);
+}
+
+.vl-infos {
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: rgba(30, 57, 86, .75);
+}
+
+/* ---------- 7. Quartiers et sections de lieux ---------- */
+
+.vl-bloc {
+    margin-bottom: 36px;
+}
+
+.vl-bloc h2 {
+    margin: 0 0 14px;
+    font-size: 24px;
+}
+
+.vl-quartiers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vl-quartiers li {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .45);
+    border: 1px solid rgba(255, 255, 255, .75);
+    font-size: 14px;
+}
+
+/* ---------- 8. Grand ecran ---------- */
+
+@media (min-width: 1024px) {
+    .vl-contenu {
+        padding: 40px 24px 64px;
+    }
+
+    .vl-entete {
+        padding: 40px 48px;
+    }
+
+    .vl-entete h1 {
+        font-size: 52px;
+    }
+
+    .vl-hero-texte {
+        padding: 56px 100px 64px; /* 100px : le texte ne touche pas les fleches */
+    }
+
+    .vl-hero-description {
+        font-size: 17px;
+    }
+
+    .vl-fleche-gauche { left: 22px; }
+    .vl-fleche-droite { right: 22px; }
+}

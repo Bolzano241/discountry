@@ -1,0 +1,72 @@
+
+/* ==============================
+   MENU BURGER
+   ============================== */
+ 
+.bouton-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+ 
+.bouton-menu span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--couleur-marine); /* marine : visible sur la capsule beige */
+    border-radius: 2px;
+}
+ 
+/* Menu fermé sur mobile */
+.menu-principal {
+    display: none;
+}
+ 
+/* Bouton à droite de la capsule */
+.bouton-menu {
+    justify-self: end;
+}
+
+/* Menu ouvert sur mobile : un panneau sous la capsule, avec le même fond beige */
+.menu-principal.menu-ouvert {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement);
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    padding: var(--espacement);
+    background: #F1E4D7;
+    border-radius: 16px;
+    box-shadow: 0 14px 36px -18px rgba(30, 57, 86, .35);
+}
+ 
+/* ==============================
+   VERSION ORDINATEUR
+   ============================== */
+ 
+@media (min-width: 768px) {
+    .bouton-menu {
+        display: none;
+    }
+ 
+    /* Le menu reste ouvert après un redimensionnement */
+    .menu-principal,
+    .menu-principal.menu-ouvert {
+        display: flex;
+        flex-direction: row;
+        width: auto;
+        position: static;
+        padding: 0;
+        background: none;
+        box-shadow: none;
+    }
+}

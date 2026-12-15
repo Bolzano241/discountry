@@ -17,12 +17,17 @@ $routes = [
     // --- Pages publiques -----------------------------------------------------
     'accueil'           => ['AccueilController', 'index'],   // Maëlle
     'villes'            => ['VilleController', 'index'],     // Timothy
+    'ville'             => ['VilleController', 'voir'],      // Timothy - page d'une ville
     'lieux'             => ['LieuController', 'index'],      // Olivier
     'lieu'              => ['LieuController', 'voir'],       // Olivier - fiche individuelle
+    'lieu/signaler' => ['SignalementController', 'signaler'],
     'faq'               => ['FaqController', 'index'],
     'contact'           => ['ContactController', 'index'],   // Patricia
     'cgu'               => ['PageController', 'cgu'],        // Patricia
     'mentions-legales'  => ['PageController', 'mentionsLegales'], // Patricia
+    'connexion'         => ['CompteController', 'connexion'], // Mouhammed
+    'inscription'       => ['CompteController', 'inscription'], // Mouhammed
+    'deconnexion'       => ['CompteController', 'deconnexion'], // Mouhammed
 
     // --- Backoffice (chaque méthode commence par $this->exigerRole(...)) ------
     'admin/faq'           => ['FaqController', 'adminListe'],
@@ -30,25 +35,11 @@ $routes = [
     'admin/faq/modifier'  => ['FaqController', 'adminModifier'],   // + &id=…
     'admin/faq/supprimer' => ['FaqController', 'adminSupprimer'],  // formulaire POST uniquement
 
-    // --- Nouvelles routes : chacun écrit les siennes DANS SON BLOC -----------
-    // (voir docs/REPARTITION.md). Un bloc par personne = moins de conflits Git.
-
-    // Maëlle
-
-    // Timothy
-
-    // Olivier
-
-    // Patricia
-
-    // Cédric
+    // --- Cédric ---------------------------------------------------------------
     'proposer'          => ['PropositionController', 'ajouter'],
     'moderation/propositions' => ['PropositionController', 'moderationListe'],
     'moderation/propositions/valider' => ['PropositionController', 'valider'], // formulaire POST
     'moderation/propositions/refuser' => ['PropositionController', 'refuser'], // formulaire POST
-
-    // Mouhammed
-
 ];
 
 // --- Route de test, en local UNIQUEMENT ------------------------------------------
