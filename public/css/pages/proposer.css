@@ -1,0 +1,45 @@
+/* Page Proposer une pépite */
+
+.intro-proposition {
+    max-width: 600px;
+}
+
+/* Liste des villes, même style que les autres champs */
+.champ select {
+    font-family: var(--police-texte);
+    font-size: 1rem;
+    padding: 0.5rem;
+    border: 1px solid var(--couleur-marine);
+    border-radius: var(--rayon-coins);
+    background-color: var(--couleur-blanc);
+}
+
+/* Cases des types */
+.champ-types {
+    border: none;
+    padding: 0;
+    margin-left: 0;
+}
+
+.champ-types legend {
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.champ-types .case {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 400;
+}
+
+.champ-types .case input {
+    width: auto;
+    padding: 0;
+    border: none;
+}
+
+.facultatif {
+    font-weight: 400;
+    font-size: 0.9rem;
+}

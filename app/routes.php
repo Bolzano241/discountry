@@ -34,6 +34,9 @@ $routes = [
     'admin/faq/ajouter'   => ['FaqController', 'adminAjouter'],
     'admin/faq/modifier'  => ['FaqController', 'adminModifier'],   // + &id=…
     'admin/faq/supprimer' => ['FaqController', 'adminSupprimer'],  // formulaire POST uniquement
+
+    // --- Cédric ---------------------------------------------------------------
+    'proposer'          => ['PropositionController', 'ajouter'],
 ];
 
 // --- Route de test, en local UNIQUEMENT ------------------------------------------
