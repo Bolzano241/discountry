@@ -141,11 +141,13 @@ a:hover {
     font-size: 14.5px;
 }
 
-.menu-principal a {
+.menu-principal a,
+.menu-principal .bouton-deconnexion {
     color: var(--couleur-marine);
 }
 
-.menu-principal a:hover {
+.menu-principal a:hover,
+.menu-principal .bouton-deconnexion:hover {
     text-decoration: underline;
     text-underline-offset: 6px;
 }
@@ -158,9 +160,20 @@ a:hover {
     text-underline-offset: 7px;
 }
 
-.menu-principal a:focus-visible {
+.menu-principal a:focus-visible,
+.menu-principal .bouton-deconnexion:focus-visible {
     outline: 2px solid var(--couleur-teal);
     outline-offset: 3px;
+}
+
+/* Un <button> dans un <form> (déconnexion) stylé pour ressembler aux liens du menu
+   (voir header.php : jamais un simple lien pour une action qui modifie quelque chose). */
+.bouton-deconnexion {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
 }
 
 @media (max-width: 600px) {
@@ -312,12 +325,34 @@ input[type="submit"]:hover {
 }
 
 /* -------------------------------------------------------------------------
-   8. Messages flash
+   8. Messages flash (petit popup flottant, pas une bannière dans la page)
    ------------------------------------------------------------------------- */
+.messages-flash {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: min(90vw, 420px);
+}
+
 .message-flash {
     padding: 0.75rem var(--espacement);
     border-radius: var(--rayon-coins);
-    margin-bottom: var(--espacement);
+    margin: 0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .18);
+    /* app.js ajoute "message-flash-disparait" avant de retirer l'élément : la
+       transition doit donc porter sur l'état normal, pas sur la classe. */
+    opacity: 1;
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+.message-flash-disparait {
+    opacity: 0;
+    transform: translateY(-8px);
 }
 
 .message-flash-succes {

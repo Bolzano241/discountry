@@ -53,6 +53,14 @@
 
             <?php if ($utilisateur !== null): ?>
                 <span><?= e($utilisateur['pseudo']) ?></span>
+                <!-- Un simple <a> suffirait pour naviguer, mais pas pour SE DÉCONNECTER :
+                     un lien GET pourrait être déclenché à l'insu de l'utilisateur par un
+                     autre site (<img src="?route=deconnexion">). Un formulaire POST avec
+                     jeton CSRF ne peut être envoyé que depuis ce site, volontairement. -->
+                <form method="post" action="?route=deconnexion">
+                    <?= champCsrf() ?>
+                    <button type="submit" class="bouton-deconnexion">Déconnexion</button>
+                </form>
             <?php else: ?>
                 <a href="?route=connexion"<?php if ($routeActuelle === 'connexion'): ?> aria-current="page"<?php endif; ?>>Connexion</a>
             <?php endif; ?>
@@ -61,6 +69,10 @@
 </header>
 
 <main class="conteneur">
-    <?php foreach ($messages as $message): ?>
-        <p class="message-flash message-flash-<?= e($message['type']) ?>"><?= e($message['texte']) ?></p>
-    <?php endforeach; ?>
+    <?php if ($messages !== []): ?>
+        <div class="messages-flash" role="status" aria-live="polite">
+            <?php foreach ($messages as $message): ?>
+                <p class="message-flash message-flash-<?= e($message['type']) ?>"><?= e($message['texte']) ?></p>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>

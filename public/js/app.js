@@ -15,3 +15,12 @@ if (boutonMenu && menuPrincipal) {
         menuPrincipal.classList.toggle('menu-ouvert');
     });
 }
+
+// Popups de messages flash (succès/erreur) : disparaissent seules après quelques
+// secondes, décalées pour ne pas s'empiler pile au même instant s'il y en a plusieurs.
+document.querySelectorAll('.message-flash').forEach((message, position) => {
+    setTimeout(() => {
+        message.classList.add('message-flash-disparait');
+        message.addEventListener('transitionend', () => message.remove(), { once: true });
+    }, 4000 + position * 300);
+});
