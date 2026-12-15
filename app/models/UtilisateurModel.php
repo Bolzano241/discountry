@@ -2,9 +2,9 @@
 /**
  * MODÈLE de la table `utilisateur` (avec son rôle, lu dans la table `role`).
  *
- * Pour l'instant, il ne sert qu'à savoir QUI est connecté (voir utilisateurConnecte()
- * dans app/outils.php). L'inscription et la connexion ajouteront ici leurs méthodes
- * (ajouter, trouverParEmail…).
+ * Connexion, inscription, déconnexion : toutes les requêtes SQL qui touchent un compte
+ * utilisateur sont ici, nulle part ailleurs (voir CompteController, qui appelle ces
+ * méthodes mais n'écrit lui-même aucun SQL).
  */
 class UtilisateurModel
 {
@@ -41,5 +41,133 @@ class UtilisateurModel
               ORDER BY u.id_utilisateur
               LIMIT 1"
         )->fetch() ?: null;
+    }
+
+    /**
+     * Les données nécessaires pour vérifier une connexion, PAR E-MAIL (unique en base).
+     * Deux valeurs sont calculées PAR MYSQL plutôt qu'en PHP, pour qu'aucun écart
+     * d'horloge entre le serveur web et le serveur de base ne puisse fausser le calcul :
+     *   - suspendu         : une suspension est-elle en cours, MAINTENANT ;
+     *   - secondes_attente : à partir du 3e échec, 30 secondes de plus par échec
+     *                        supplémentaire, décomptées depuis le dernier échec.
+     * Le mot de passe, lui, EST sélectionné ici : c'est le seul endroit du site qui en
+     * a besoin (password_verify), juste après cet appel.
+     */
+    public function trouverPourConnexion(string $email): ?array
+    {
+        $requete = db()->prepare(
+            'SELECT id_utilisateur, pseudo, mot_de_passe, actif, fin_suspension,
+                    (fin_suspension IS NOT NULL AND fin_suspension > NOW()) AS suspendu,
+                    CASE WHEN nb_echecs_connexion >= 3
+                         THEN GREATEST(0, 30 * (nb_echecs_connexion - 2)
+                                          - TIMESTAMPDIFF(SECOND, dernier_echec_connexion, NOW()))
+                         ELSE 0
+                    END AS secondes_attente
+               FROM utilisateur
+              WHERE email = :email'
+        );
+        $requete->execute(['email' => $email]);
+
+        return $requete->fetch() ?: null;
+    }
+
+    /** Un mot de passe faux de plus : incrémente le compteur, note l'heure. */
+    public function enregistrerEchec(int $id): void
+    {
+        $requete = db()->prepare(
+            'UPDATE utilisateur
+                SET nb_echecs_connexion = nb_echecs_connexion + 1,
+                    dernier_echec_connexion = NOW()
+              WHERE id_utilisateur = :id'
+        );
+        $requete->execute(['id' => $id]);
+    }
+
+    /**
+     * Connexion réussie : remet le compteur d'échecs à 0, efface la date du dernier
+     * échec, note la date de connexion. $nouveauHash sert à moderniser au passage
+     * l'empreinte du mot de passe (password_needs_rehash) si elle est devenue trop
+     * ancienne ; null si rien à changer.
+     */
+    public function enregistrerConnexion(int $id, ?string $nouveauHash): void
+    {
+        if ($nouveauHash === null) {
+            $requete = db()->prepare(
+                'UPDATE utilisateur
+                    SET nb_echecs_connexion = 0,
+                        dernier_echec_connexion = NULL,
+                        derniere_connexion = NOW()
+                  WHERE id_utilisateur = :id'
+            );
+            $requete->execute(['id' => $id]);
+
+            return;
+        }
+
+        $requete = db()->prepare(
+            'UPDATE utilisateur
+                SET nb_echecs_connexion = 0,
+                    dernier_echec_connexion = NULL,
+                    derniere_connexion = NOW(),
+                    mot_de_passe = :mot_de_passe
+              WHERE id_utilisateur = :id'
+        );
+        $requete->execute(['mot_de_passe' => $nouveauHash, 'id' => $id]);
+    }
+
+    /** Le motif de la dernière suspension de ce compte, ou null si on ne l'a pas noté. */
+    public function dernierMotifSuspension(int $id): ?string
+    {
+        $requete = db()->prepare(
+            "SELECT motif
+               FROM journal_moderation
+              WHERE action = 'suspendre_membre' AND id_utilisateur_cible = :id
+              ORDER BY date_action DESC
+              LIMIT 1"
+        );
+        $requete->execute(['id' => $id]);
+
+        $ligne = $requete->fetch();
+
+        return $ligne['motif'] ?? null;
+    }
+
+    public function emailExiste(string $email): bool
+    {
+        $requete = db()->prepare('SELECT 1 FROM utilisateur WHERE email = :email');
+        $requete->execute(['email' => $email]);
+
+        return $requete->fetch() !== false;
+    }
+
+    public function pseudoExiste(string $pseudo): bool
+    {
+        $requete = db()->prepare('SELECT 1 FROM utilisateur WHERE pseudo = :pseudo');
+        $requete->execute(['pseudo' => $pseudo]);
+
+        return $requete->fetch() !== false;
+    }
+
+    /**
+     * Crée un nouveau membre (rôle 'membre' uniquement : impossible de s'inscrire
+     * admin ou modérateur) et renvoie son id. derniere_connexion est remplie tout de
+     * suite : s'inscrire compte comme une première connexion.
+     */
+    public function ajouter(string $prenom, string $nom, string $pseudo, string $email, string $hash): int
+    {
+        $requete = db()->prepare(
+            "INSERT INTO utilisateur (prenom, nom, pseudo, email, mot_de_passe, id_role, derniere_connexion)
+             VALUES (:prenom, :nom, :pseudo, :email, :mot_de_passe,
+                     (SELECT id_role FROM role WHERE code = 'membre'), NOW())"
+        );
+        $requete->execute([
+            'prenom' => $prenom,
+            'nom' => $nom,
+            'pseudo' => $pseudo,
+            'email' => $email,
+            'mot_de_passe' => $hash,
+        ]);
+
+        return (int) db()->lastInsertId();
     }
 }
