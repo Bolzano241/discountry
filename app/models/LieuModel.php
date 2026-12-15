@@ -172,4 +172,42 @@ class LieuModel
         );
         $requete->execute(['chemin' => $chemin, 'id_lieu' => $idLieu, 'id_utilisateur' => $idUtilisateur]);
     }
+
+    // Les pépites qui attendent un modérateur, les plus anciennes d'abord
+    public function listerEnAttente(): array
+    {
+        return db()->query(
+            "SELECT l.id_lieu, l.nom, l.adresse, l.description, l.conseil, l.prix, l.horaires,
+                    v.nom AS ville, u.pseudo AS pseudo_proposeur
+             FROM lieu l
+             INNER JOIN ville v ON v.id_ville = l.id_ville
+             LEFT JOIN utilisateur u ON u.id_utilisateur = l.id_proposeur
+             WHERE l.decision = 'en_attente'
+             ORDER BY l.id_lieu"
+        )->fetchAll();
+    }
+
+    // Valide une pépite en attente. Renvoie false si elle n'était plus en attente.
+    public function valider(int $idLieu, int $idModerateur): bool
+    {
+        $requete = db()->prepare(
+            "UPDATE lieu SET decision = 'valide', id_moderateur = :id_moderateur, date_decision = NOW()
+             WHERE id_lieu = :id_lieu AND decision = 'en_attente'"
+        );
+        $requete->execute(['id_moderateur' => $idModerateur, 'id_lieu' => $idLieu]);
+
+        return $requete->rowCount() === 1; // 1 ligne modifiée = c'est bon
+    }
+
+    // Refuse une pépite en attente, avec le motif. Renvoie false si elle n'était plus en attente.
+    public function refuser(int $idLieu, string $motif, int $idModerateur): bool
+    {
+        $requete = db()->prepare(
+            "UPDATE lieu SET decision = 'refuse', motif = :motif, id_moderateur = :id_moderateur, date_decision = NOW()
+             WHERE id_lieu = :id_lieu AND decision = 'en_attente'"
+        );
+        $requete->execute(['motif' => $motif, 'id_moderateur' => $idModerateur, 'id_lieu' => $idLieu]);
+
+        return $requete->rowCount() === 1;
+    }
 }

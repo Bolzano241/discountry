@@ -37,6 +37,9 @@ $routes = [
 
     // --- Cédric ---------------------------------------------------------------
     'proposer'          => ['PropositionController', 'ajouter'],
+    'moderation/propositions' => ['PropositionController', 'moderationListe'],
+    'moderation/propositions/valider' => ['PropositionController', 'valider'], // formulaire POST
+    'moderation/propositions/refuser' => ['PropositionController', 'refuser'], // formulaire POST
 ];
 
 // --- Route de test, en local UNIQUEMENT ------------------------------------------
