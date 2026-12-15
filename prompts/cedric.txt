@@ -1,0 +1,1 @@
+2026-12-08 : Demande a l'IA de m'aider a repartir les taches entre nous 6 et a faire le planning (Gantt).
