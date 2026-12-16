@@ -20,8 +20,7 @@ Page Mentions légales : éditeur, propriété intellectuelle, crédits (prompt 
 POINTS À FAIRE VALIDER PAR L'ÉQUIPE (front)
 -----------------------------------------------------------------------------
 1. Nom de l'équipe : « 404 Studios », déjà appliqué dans les CGU et les mentions légales.
-2. Valeurs « À COMPLÉTER » des mentions légales : membres, responsable de la publication, e-mail, hébergeur.
-3. Interrupteurs $fonctionnalites des CGU : passer à true quand la fonctionnalité existe sur le site (par exemple les avis).
-4. Polices : les CGU disent qu'elles sont hébergées sur le site, alors que style.css parle de Google Fonts. À accorder avec l'en-tête.
-5. Noms des fichiers : mentions-legales (avec tiret). L'appel afficher('pages/mentions-legales', css: 'mentions-legales') doit utiliser le même nom.
-6. Logo : public/img/404-studios.png (fond transparent, 39px de large sur 20px de haut dans la page).
+2. Mentions légales : les valeurs « À COMPLÉTER » doivent être renseignées par l'équipe (prénoms et noms des membres, responsable de la publication, e-mail de contact, nom, adresse et téléphone de l'hébergeur).
+3. CGU : les interrupteurs de $fonctionnalites sont tous à false. Passer chacun à true quand la fonctionnalité existe sur le site (par exemple « avis »), pour que la rubrique correspondante s'affiche.
+4. Polices : les CGU (rubrique Cookies) indiquent que les polices sont hébergées sur le site, alors que style.css prévoit Google Fonts. À accorder : héberger les polices sur le site, ou modifier cette phrase des CGU.
+5. Logo : public/img/404-studios.png (fond transparent, 39 px de large sur 20 px de haut dans la page).
