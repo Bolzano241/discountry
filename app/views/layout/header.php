@@ -67,7 +67,7 @@
             <?php endif; ?>
 
             <?php if ($utilisateur !== null): ?>
-                <span><?= e($utilisateur['pseudo']) ?></span>
+                <a href="?route=profil"<?php if ($routeActuelle === 'profil'): ?> aria-current="page"<?php endif; ?>><?= e($utilisateur['pseudo']) ?></a>
                 <!-- Un simple <a> suffirait pour naviguer, mais pas pour SE DÉCONNECTER :
                      un lien GET pourrait être déclenché à l'insu de l'utilisateur par un
                      autre site (<img src="?route=deconnexion">). Un formulaire POST avec
