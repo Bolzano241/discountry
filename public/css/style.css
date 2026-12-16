@@ -309,3 +309,97 @@ input[type="submit"]:hover {
         flex-wrap: nowrap;
     }
 }
+
+/* ==========================================================================
+   AJOUT À LA FIN DE public/css/style.css
+   Éléments communs aux pages Contact, CGU et Mentions légales
+   ========================================================================== */
+
+/* Deux valeurs partagées par les trois pages (définies une seule fois) */
+:root {
+    --fond-creme-fonce: rgba(30, 57, 86, 0.06); /* marine à 6 % posé sur le crème */
+    --filet-page: rgba(30, 57, 86, 0.15);       /* filet de 1px */
+}
+
+/* ----- En-tête de page ----- */
+.entete-page {
+    margin: 2rem 0;
+}
+
+.surtitre {
+    margin: 0 0 0.5rem;
+    font-family: var(--police-texte);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--couleur-terracotta);
+}
+
+.entete-page h1 {
+    margin: 0;
+    font-family: var(--police-titres);
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--couleur-marine);
+}
+
+.chapo {
+    max-width: 60ch;
+    margin: 1rem 0 0;
+    font-size: 1.1rem;
+}
+
+.date-maj {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+    color: rgba(30, 57, 86, 0.75);
+}
+
+/* ----- Liens dans le texte : vert canard, soulignés ----- */
+.page-contact :is(p, li) a,
+.page-cgu .texte-cgu :is(p, li, td) a,
+.page-mentions :is(p, dd) a {
+    color: var(--couleur-teal);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+}
+
+.page-contact :is(p, li) a:hover,
+.page-cgu .texte-cgu :is(p, li, td) a:hover,
+.page-mentions :is(p, dd) a:hover {
+    text-decoration-thickness: 3px;
+}
+
+/* ----- Focus du clavier : contour vert canard, jamais corail ----- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--couleur-teal);
+    outline-offset: 2px;
+}
+
+/* ----- Impression ----- */
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .entete,
+    footer,
+    .pied-de-page,
+    .sommaire-lateral,
+    .sommaire-mobile,
+    .retour-sommaire {
+        display: none;
+    }
+
+    a[href^="http"]::after {
+        content: " (" attr(href) ")";
+    }
+}
