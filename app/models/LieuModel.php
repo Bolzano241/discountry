@@ -210,4 +210,39 @@ class LieuModel
 
         return $requete->rowCount() === 1;
     }
+
+    /**
+     * Onglet "Propositions" de la page profil : les lieux proposés par un membre,
+     * quelle que soit la décision (en_attente/valide/refuse).
+     *
+     * NOTE : la table `lieu` n'a pas de colonne "date de proposition" — seulement
+     * date_decision (NULL tant qu'en attente). Pas de date affichable pour une
+     * proposition encore en attente avec le schéma actuel.
+     */
+    public function listerProposees(int $idProposeur): array
+    {
+        $requete = db()->prepare(
+            'SELECT
+                l.id_lieu,
+                l.nom,
+                l.decision,
+                l.motif,
+                l.date_decision,
+                v.nom AS ville,
+                (
+                    SELECT p.chemin
+                    FROM photo_lieu p
+                    WHERE p.id_lieu = l.id_lieu AND p.visible = TRUE
+                    ORDER BY p.ordre
+                    LIMIT 1
+                ) AS photo
+             FROM lieu l
+             INNER JOIN ville v ON v.id_ville = l.id_ville
+             WHERE l.id_proposeur = :id_proposeur
+             ORDER BY COALESCE(l.date_decision, \'9999-12-31\') DESC'
+        );
+        $requete->execute(['id_proposeur' => $idProposeur]);
+
+        return $requete->fetchAll();
+    }
 }

@@ -132,20 +132,86 @@ class UtilisateurModel
         return $ligne['motif'] ?? null;
     }
 
-    public function emailExiste(string $email): bool
+    /**
+     * $idAExclure : pour la page profil, modifier ses infos SANS changer d'e-mail ne
+     * doit pas être rejeté comme "déjà utilisé" (c'est le sien). Absent (null) à
+     * l'inscription, où il n'y a encore aucun compte à exclure.
+     */
+    public function emailExiste(string $email, ?int $idAExclure = null): bool
     {
-        $requete = db()->prepare('SELECT 1 FROM utilisateur WHERE email = :email');
-        $requete->execute(['email' => $email]);
+        $requete = db()->prepare(
+            'SELECT 1 FROM utilisateur
+              WHERE email = :email AND id_utilisateur != :id_a_exclure'
+        );
+        $requete->execute(['email' => $email, 'id_a_exclure' => $idAExclure ?? 0]);
 
         return $requete->fetch() !== false;
     }
 
-    public function pseudoExiste(string $pseudo): bool
+    /** Même raison que emailExiste() ci-dessus. */
+    public function pseudoExiste(string $pseudo, ?int $idAExclure = null): bool
     {
-        $requete = db()->prepare('SELECT 1 FROM utilisateur WHERE pseudo = :pseudo');
-        $requete->execute(['pseudo' => $pseudo]);
+        $requete = db()->prepare(
+            'SELECT 1 FROM utilisateur
+              WHERE pseudo = :pseudo AND id_utilisateur != :id_a_exclure'
+        );
+        $requete->execute(['pseudo' => $pseudo, 'id_a_exclure' => $idAExclure ?? 0]);
 
         return $requete->fetch() !== false;
+    }
+
+    /**
+     * Les informations affichées sur l'onglet "Infos" de la page profil : en plus de
+     * trouverActif(), l'avatar et la date d'inscription (jamais nécessaires ailleurs,
+     * donc pas ajoutées à trouverActif() qui est relu à CHAQUE page).
+     */
+    public function trouverProfil(int $id): ?array
+    {
+        $requete = db()->prepare(
+            'SELECT u.id_utilisateur, u.pseudo, u.nom, u.prenom, u.email, u.avatar,
+                    u.date_inscription, r.code AS code_role, r.libelle AS libelle_role
+               FROM utilisateur u
+               JOIN role r ON r.id_role = u.id_role
+              WHERE u.id_utilisateur = :id'
+        );
+        $requete->execute(['id' => $id]);
+
+        return $requete->fetch() ?: null;
+    }
+
+    /** Mot de passe actuel (empreinte), pour password_verify() avant de le changer. */
+    public function trouverMotDePasse(int $id): ?string
+    {
+        $requete = db()->prepare('SELECT mot_de_passe FROM utilisateur WHERE id_utilisateur = :id');
+        $requete->execute(['id' => $id]);
+
+        $ligne = $requete->fetch();
+
+        return $ligne !== false ? $ligne['mot_de_passe'] : null;
+    }
+
+    /** Onglet "Infos" : prénom, nom, pseudo, e-mail. Jamais le mot de passe ici. */
+    public function modifierInfos(int $id, string $prenom, string $nom, string $pseudo, string $email): void
+    {
+        $requete = db()->prepare(
+            'UPDATE utilisateur
+                SET prenom = :prenom, nom = :nom, pseudo = :pseudo, email = :email
+              WHERE id_utilisateur = :id'
+        );
+        $requete->execute([
+            'prenom' => $prenom,
+            'nom' => $nom,
+            'pseudo' => $pseudo,
+            'email' => $email,
+            'id' => $id,
+        ]);
+    }
+
+    /** Onglet "Mot de passe". $hash = password_hash() du NOUVEAU mot de passe. */
+    public function modifierMotDePasse(int $id, string $hash): void
+    {
+        $requete = db()->prepare('UPDATE utilisateur SET mot_de_passe = :mot_de_passe WHERE id_utilisateur = :id');
+        $requete->execute(['mot_de_passe' => $hash, 'id' => $id]);
     }
 
     /**

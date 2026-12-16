@@ -28,6 +28,10 @@ $routes = [
     'connexion'         => ['CompteController', 'connexion'], // Mouhammed
     'inscription'       => ['CompteController', 'inscription'], // Mouhammed
     'deconnexion'       => ['CompteController', 'deconnexion'], // Mouhammed
+    'profil'                 => ['ProfilController', 'index'],            // Mouhammed
+    'profil/infos'            => ['ProfilController', 'modifierInfos'],    // formulaire POST
+    'profil/mot-de-passe'     => ['ProfilController', 'modifierMotDePasse'], // formulaire POST
+    'profil/favori/retirer'   => ['ProfilController', 'retirerFavori'],    // formulaire POST
 
     // --- Backoffice (chaque méthode commence par $this->exigerRole(...)) ------
     'admin/faq'           => ['FaqController', 'adminListe'],
