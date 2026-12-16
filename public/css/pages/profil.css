@@ -1,0 +1,569 @@
+/* =========================================================================
+   Page "Mon profil" (?route=profil). Reprend fidèlement la maquette
+   profil_v10.html (Downloads) : titre de page, menu de gauche sticky,
+   panneaux "verre" par onglet, grille 2 colonnes pour les champs.
+
+   Classes préfixées "pr-" pour ne jamais entrer en conflit avec une classe
+   globale (.champ, .bouton, .pastille existent déjà dans style.css — on
+   réutilise .pastille/.pastille-celebre/.pastille-pepite pour les favoris,
+   comme partout ailleurs sur le site).
+
+   IMPORTANT : .pr-panneau, .pr-lecture et .pr-edition ne doivent JAMAIS avoir
+   de "display" forcé ici (flex/grid) : profil.js les masque avec l'attribut
+   "hidden", qui ne fonctionne que si rien d'autre ne force leur affichage
+   (piège déjà rencontré sur compte.css : un display forcé gagne toujours
+   face à [hidden], même venant du navigateur).
+   ========================================================================= */
+
+/* Règle générale, pas au cas par cas : [hidden] doit TOUJOURS gagner sur cette
+   page, quelle que soit la classe posée à côté (display:grid/flex compris). Sans
+   ça, chaque nouvelle classe avec un display forcé peut recasser le masquage —
+   c'est exactement ce qui vient d'arriver avec .pr-grille-champs. */
+.page-profil [hidden] {
+    display: none !important;
+}
+
+.page-profil {
+    --erreur: #B74A38;
+    --gris-texte: #5B6B7A;
+    --gris-discret: #8A8F98;
+}
+
+.pr-ecran {
+    padding: 40px 24px 80px;
+}
+
+.pr-conteneur {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.pr-entete-page {
+    margin-bottom: 28px;
+}
+
+.pr-entete-page h1 {
+    font-size: 34px;
+}
+
+.pr-entete-page p {
+    margin: 6px 0 0;
+    color: var(--gris-texte);
+    font-size: 15px;
+}
+
+.pr-mise-en-page {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* -------------------------------------------------------------------------
+   Le panneau de verre lui-même, commun au menu et à chaque onglet.
+   ------------------------------------------------------------------------- */
+.pr-verre {
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(244, 230, 216, .50), rgba(234, 219, 203, .26));
+    border: 1px solid rgba(255, 255, 255, .6);
+    -webkit-backdrop-filter: blur(30px) saturate(1.6);
+    backdrop-filter: blur(30px) saturate(1.6);
+    box-shadow: 0 30px 70px -35px rgba(30, 57, 86, .4), inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 -1px 0 rgba(180, 150, 120, .18);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+    .pr-verre {
+        background-color: #F1E4D7;
+    }
+}
+
+.pr-panneau {
+    padding: 30px 32px;
+    margin-bottom: 20px;
+}
+
+/* -------------------------------------------------------------------------
+   Menu de gauche
+   ------------------------------------------------------------------------- */
+.pr-menu {
+    padding: 10px;
+}
+
+.pr-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 2px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--couleur-marine);
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+}
+
+.pr-item svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    opacity: .75;
+}
+
+.pr-item .pr-libelle {
+    flex: 1;
+}
+
+.pr-item.pr-item-actif {
+    background: var(--couleur-creme);
+    color: var(--couleur-terracotta);
+    font-weight: 700;
+}
+
+.pr-item.pr-item-actif svg {
+    opacity: 1;
+}
+
+.pr-separateur {
+    height: 1px;
+    background: #EDE3D8;
+    margin: 8px 6px;
+}
+
+.pr-label-section {
+    margin: 0;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #A89A8C;
+    padding: 10px 14px 4px;
+}
+
+/* Pastille de compteur : discrète, jamais rouge (ce n'est pas une alerte). */
+.pr-pastille {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: rgba(47, 115, 112, .12);
+    color: var(--couleur-teal);
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.pr-item.pr-item-actif .pr-pastille {
+    background: rgba(30, 57, 86, .1);
+    color: var(--couleur-marine);
+}
+
+/* -------------------------------------------------------------------------
+   Entête de chaque panneau : titre + bouton "Modifier"
+   ------------------------------------------------------------------------- */
+.pr-section-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.pr-section-entete h2 {
+    font-size: 22px;
+}
+
+.pr-bouton-fantome {
+    background: transparent;
+    color: var(--couleur-marine);
+    border: 1px solid #D9CDC0;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.pr-bouton-principal {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--couleur-marine);
+    color: var(--couleur-blanc);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* -------------------------------------------------------------------------
+   Entête "Infos" : avatar + nom complet + rôle + "Membre depuis le..."
+   ------------------------------------------------------------------------- */
+.pr-entete-profil {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.pr-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--couleur-creme);
+    flex-shrink: 0;
+}
+
+.pr-avatar-vide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--couleur-marine);
+    color: #fff;
+    font-family: var(--police-titres);
+    font-size: 28px;
+}
+
+.pr-nom-complet {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.pr-role-badge {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 10px;
+    padding: 2px 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--couleur-teal);
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(47, 115, 112, .35);
+}
+
+.pr-membre-depuis {
+    font-size: 13px;
+    color: var(--couleur-teal);
+    font-weight: 600;
+}
+
+/* -------------------------------------------------------------------------
+   Grille 2 colonnes (Infos, Mot de passe), lecture ou édition
+   ------------------------------------------------------------------------- */
+.pr-grille-champs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 32px;
+}
+
+.pr-champ-lecture {
+    margin: 0;
+}
+
+.pr-label {
+    display: block;
+    font-size: 12.5px;
+    color: var(--gris-discret);
+    margin-bottom: 4px;
+}
+
+.pr-valeur {
+    font-size: 15.5px;
+    font-weight: 500;
+}
+
+.pr-mdp-points {
+    font-size: 20px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.pr-champ input {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 7px;
+    border: 1px solid #D9CDC0;
+    font-family: var(--police-texte);
+    font-size: 14.5px;
+    background: var(--couleur-creme);
+}
+
+.pr-champ input:focus {
+    outline: 2px solid var(--couleur-teal);
+    outline-offset: 1px;
+}
+
+.pr-aide {
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: var(--gris-discret);
+}
+
+.pr-msg-erreur {
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: var(--erreur);
+}
+
+.pr-actions-edition {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+/* -------------------------------------------------------------------------
+   Minicartes (Favoris, Propositions) : 1 colonne mobile, 3 en grand écran
+   ------------------------------------------------------------------------- */
+.pr-minicartes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+@media (min-width: 640px) {
+    .pr-minicartes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 960px) {
+    .pr-minicartes {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.pr-minicarte {
+    background: rgba(255, 255, 255, .55);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.pr-minicarte img,
+.pr-minicarte-photo-absente {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    display: block;
+}
+
+.pr-minicarte-photo-absente {
+    background: var(--couleur-marine);
+}
+
+.pr-minicarte-corps {
+    padding: 12px 14px 14px;
+}
+
+.pr-minicarte-titre {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--couleur-marine);
+    margin-bottom: 4px;
+}
+
+.pr-minicarte-sous {
+    font-size: 12px;
+    color: var(--gris-texte);
+    margin-bottom: 10px;
+}
+
+/* -------------------------------------------------------------------------
+   Badges statut (propositions / revendications / signalements)
+   ------------------------------------------------------------------------- */
+.pr-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.pr-badge::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.pr-badge.pr-attente {
+    background: #EDEFF1;
+    color: #5B6470;
+}
+
+.pr-badge.pr-attente::before {
+    background: #9AA0A8;
+}
+
+.pr-badge.pr-valide {
+    background: #E3F1E8;
+    color: #1F6B3C;
+}
+
+.pr-badge.pr-valide::before {
+    background: #2F9D5B;
+}
+
+.pr-badge.pr-refuse {
+    background: #FBE7E4;
+    color: #A33A28;
+}
+
+.pr-badge.pr-refuse::before {
+    background: var(--couleur-terracotta);
+}
+
+/* Badges statut lieu (célèbre/pépite) et catégorie (Manger/Voir/Faire/Sortir) */
+.pr-badge-ligne {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+}
+
+.pr-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.pr-tag.pr-celebre {
+    background: #FBEBD8;
+    color: #9A6A1E;
+}
+
+.pr-tag.pr-pepite {
+    background: #E1EDEC;
+    color: #1F5E5B;
+}
+
+.pr-tag.pr-type {
+    background: #EEF0F2;
+    color: #5B6470;
+    font-weight: 600;
+}
+
+.pr-note {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--couleur-marine);
+    margin-bottom: 10px;
+}
+
+.pr-etoiles {
+    color: #E0A233;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.pr-bouton-retirer {
+    width: 100%;
+    background: none;
+    border: 0;
+    border-top: 1px solid rgba(30, 57, 86, .1);
+    padding: 8px 0 0;
+    margin-top: 4px;
+    color: var(--erreur);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* -------------------------------------------------------------------------
+   Listes en lignes (Avis, Revendications, Signalements)
+   ------------------------------------------------------------------------- */
+.pr-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pr-ligne {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 18px;
+    background: rgba(255, 255, 255, .55);
+    border-radius: 10px;
+}
+
+.pr-ligne-avis {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.pr-ligne-haut {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.pr-ligne-gauche {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.pr-ligne-titre {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.pr-ligne-titre a {
+    color: var(--couleur-marine);
+}
+
+.pr-ligne-sous {
+    font-size: 13px;
+    color: var(--gris-texte);
+}
+
+.pr-reponse {
+    margin-top: 4px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(30, 57, 86, .05);
+}
+
+.pr-vide {
+    text-align: center;
+    padding: 50px 20px;
+    color: #9AA0A8;
+}
+
+/* -------------------------------------------------------------------------
+   Grands écrans : menu à gauche, panneaux à droite
+   ------------------------------------------------------------------------- */
+@media (min-width: 900px) {
+    .pr-mise-en-page {
+        grid-template-columns: 250px 1fr;
+    }
+
+    .pr-menu {
+        position: sticky;
+        top: 110px;
+    }
+}

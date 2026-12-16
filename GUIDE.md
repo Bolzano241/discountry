@@ -120,6 +120,9 @@ L'exemple complet à copier, c'est **la FAQ** : `FaqController`, `FaqRequest`,
 
 Les pages Accueil, Villes, Lieux, Contact, CGU et Mentions légales existent déjà, vides.
 
+La répartition complète (qui fait quoi, dans quel ordre) est dans
+**[docs/REPARTITION.md](docs/REPARTITION.md)**, et chaque tâche est une issue GitHub.
+
 | Qui | Page | Fichier HTML | Fichier CSS | Adresse |
 |---|---|---|---|---|
 | Maëlle | Accueil | `app/views/accueil/index.php` | `public/css/pages/accueil.css` | `?route=accueil` |

@@ -1,3 +1,6 @@
 Thumbs.db
 .DS_Store
 *.log
+
+# Photos envoyées par les membres pendant les tests
+public/uploads/lieux/

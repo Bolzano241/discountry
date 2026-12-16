@@ -25,6 +25,15 @@ abstract class Request
     /** @var array<string, string> Un message d'erreur par champ en défaut. */
     private array $erreurs = [];
 
+    /**
+     * Champs qui ne doivent JAMAIS passer par trim() : un mot de passe fait partie des
+     * espaces qu'il contient, les lui retirer reviendrait à en vérifier un autre.
+     * À remplir dans la Request concernée : protected array $champsBruts = ['mot_de_passe'];
+     *
+     * @var string[]
+     */
+    protected array $champsBruts = [];
+
     public function __construct()
     {
         $this->envoyee = ($_SERVER['REQUEST_METHOD'] === 'POST');
@@ -33,18 +42,46 @@ abstract class Request
             return; // simple affichage du formulaire : rien à vérifier
         }
 
-        verifierCsrf(); // jeton absent ou faux -> page 403, le script s'arrête ici
+        if (!jetonCsrfValide()) {
+            // Avant, une page 403 brute pour TOUS les formulaires (verifierCsrf()).
+            // Pour la connexion et l'inscription, jetonInvalide() est redéfinie pour
+            // réafficher le formulaire avec une alerte plutôt que de bloquer la page :
+            // cette erreur sur 'formulaire' (un champ qui n'existe pas dans le HTML)
+            // suffit à elle seule à faire échouer valide(), quoi qu'il arrive.
+            $this->ajouterErreur('formulaire', 'La page a expiré, réessayez.');
+            $this->jetonInvalide();
+            return;
+        }
 
         foreach ($_POST as $champ => $valeur) {
             if ($champ === 'jeton_csrf') {
                 continue; // le jeton a servi, il ne fait pas partie des données
             }
-            // trim() retire les espaces au début et à la fin ; les cases à cocher multiples
-            // (name="etiquettes[]") arrivent sous forme de tableau et sont gardées telles quelles.
-            $this->donnees[$champ] = is_string($valeur) ? trim($valeur) : $valeur;
+
+            if (!is_string($valeur)) {
+                // Des cases à cocher multiples (name="etiquettes[]") arrivent en tableau :
+                // gardées telles quelles (voir aussi get(), qui les lit comme vides).
+                $this->donnees[$champ] = $valeur;
+                continue;
+            }
+
+            // trim() retire les espaces au début et à la fin, SAUF pour les champs
+            // bruts (ex. mot_de_passe) déclarés dans $champsBruts.
+            $this->donnees[$champ] = in_array($champ, $this->champsBruts, true) ? $valeur : trim($valeur);
         }
 
         $this->regles();
+    }
+
+    /**
+     * Jeton CSRF absent ou faux : par défaut, page 403 (comportement historique, pour
+     * tous les formulaires qui ne redéfinissent pas cette méthode). ConnexionRequest et
+     * InscriptionRequest la redéfinissent pour ne RIEN faire de plus : l'erreur ajoutée
+     * sur 'formulaire' juste avant suffit, le formulaire est simplement réaffiché.
+     */
+    protected function jetonInvalide(): void
+    {
+        afficherErreur(403);
     }
 
     /**
@@ -72,18 +109,38 @@ abstract class Request
         return $this->envoyee && $this->erreurs === [];
     }
 
-    /** Tous les champs reçus, nettoyés. À n'utiliser qu'après valide(). */
+    /**
+     * Tous les champs reçus, nettoyés. À n'utiliser qu'après valide().
+     *
+     * Le contrôleur ne doit JAMAIS passer ce tableau directement à un INSERT/UPDATE :
+     * un visiteur peut envoyer n'importe quel champ en plus (ex. id_role=4, actif=0).
+     * Il lit toujours chaque champ attendu un par un : $request->get('pseudo'), etc.
+     */
     public function donnees(): array
     {
         return $this->donnees;
     }
 
-    /** Un seul champ, sous forme de texte ('' s'il est absent). */
+    /**
+     * Un seul champ, sous forme de texte ('' s'il est absent).
+     * Si le champ a été envoyé sous forme de tableau (ex. email[]=x), is_string() est
+     * faux : il est donc lu comme vide, jamais comme un tableau.
+     */
     public function get(string $champ): string
     {
         $valeur = $this->donnees[$champ] ?? '';
 
         return is_string($valeur) ? $valeur : '';
+    }
+
+    /**
+     * Un e-mail nettoyé et normalisé : espaces retirés, tout en minuscules. À utiliser
+     * pour chercher ou enregistrer un e-mail en base, pour que "Nom@Exemple.fr" et
+     * "nom@exemple.fr" soient reconnus comme la même adresse.
+     */
+    public function emailNormalise(string $champ): string
+    {
+        return mb_strtolower(trim($this->get($champ)));
     }
 
 
@@ -189,6 +246,40 @@ abstract class Request
     protected function identique(string $champ, string $autreChamp, string $message = 'Les deux valeurs ne correspondent pas.'): void
     {
         if ($this->get($champ) !== $this->get($autreChamp)) {
+            $this->ajouterErreur($champ, $message);
+        }
+    }
+
+    /**
+     * Comme longueurMax(), mais compte des OCTETS (strlen), pas des caractères
+     * (mb_strlen). Sert pour le mot de passe : password_hash() (bcrypt) ignore tout ce
+     * qui dépasse 72 octets, et un caractère accentué ou un emoji prend PLUSIEURS
+     * octets — "72 caractères" pourrait donc en réalité dépasser 72 octets.
+     */
+    protected function octetsMax(string $champ, int $max, string $message): void
+    {
+        if (strlen($this->get($champ)) > $max) {
+            $this->ajouterErreur($champ, $message);
+        }
+    }
+
+    /**
+     * La valeur doit correspondre à une expression régulière (preg_match). Un champ
+     * vide n'est pas concerné : combiner avec obligatoire() si le champ est obligatoire.
+     */
+    protected function motif(string $champ, string $regex, string $message): void
+    {
+        $valeur = $this->get($champ);
+
+        if ($valeur !== '' && preg_match($regex, $valeur) !== 1) {
+            $this->ajouterErreur($champ, $message);
+        }
+    }
+
+    /** Case à cocher : erreur si la valeur reçue n'est pas exactement '1'. */
+    protected function coche(string $champ, string $message): void
+    {
+        if ($this->get($champ) !== '1') {
             $this->ajouterErreur($champ, $message);
         }
     }

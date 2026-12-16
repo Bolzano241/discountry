@@ -1,0 +1,91 @@
+/* Page Proposer une pépite */
+
+.intro-proposition {
+    max-width: 600px;
+}
+
+/* Liste des villes, même style que les autres champs */
+.champ select {
+    font-family: var(--police-texte);
+    font-size: 1rem;
+    padding: 0.5rem;
+    border: 1px solid var(--couleur-marine);
+    border-radius: var(--rayon-coins);
+    background-color: var(--couleur-blanc);
+}
+
+/* Cases des types */
+.champ-types {
+    border: none;
+    padding: 0;
+    margin-left: 0;
+}
+
+.champ-types legend {
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.champ-types .case {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 400;
+}
+
+.champ-types .case input {
+    width: auto;
+    padding: 0;
+    border: none;
+}
+
+.facultatif {
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+/* Espace modérateur : une carte par pépite en attente */
+.carte-pepite {
+    max-width: 700px;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    background-color: var(--couleur-blanc);
+    border-radius: var(--rayon-coins);
+}
+
+.carte-pepite h2 {
+    margin-top: 0;
+}
+
+.infos-pepite {
+    font-size: 0.9rem;
+}
+
+.etiquette-type {
+    display: inline-block;
+    margin-right: 0.3rem;
+    padding: 0.1rem 0.6rem;
+    border: 1px solid var(--couleur-marine);
+    border-radius: 1rem;
+    font-size: 0.85rem;
+}
+
+.photo-pepite {
+    max-width: 100%;
+    max-height: 250px;
+    border-radius: var(--rayon-coins);
+}
+
+/* Les deux boutons Valider / Refuser côte à côte */
+.decision-pepite {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.decision-pepite select {
+    padding: 0.5rem;
+    border: 1px solid var(--couleur-marine);
+    border-radius: var(--rayon-coins);
+}
