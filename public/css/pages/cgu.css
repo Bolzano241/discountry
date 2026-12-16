@@ -1,12 +1,58 @@
 /* ==========================================================================
-   Page CGU : un document long, lu dans une colonne étroite (680px, texte 17px).
-   Pas de cartes : la seule surface distincte est l'encadré « En bref ».
+   Page CGU : thème verre, comme les pages Connexion, Inscription et Villes.
+   - fond beige, en-tête et pied en verre : body.theme-verre (style.css, section 13),
+     activé par theme: 'verre' dans PageController ;
+   - le texte est lu dans un panneau de verre beige (recette de .cx-verre dans
+     compte.css), lueurs floues corail / teal, polices Rubik et IBM Plex Sans ;
+   - un seul texte est affiché à la fois : « En bref » d'abord, puis la rubrique
+     choisie dans le sommaire.
    Les numéros des rubriques viennent d'un compteur CSS : si une rubrique est
    masquée, les numéros se suivent quand même.
    ========================================================================== */
 
 .page-cgu {
-    padding-bottom: 3rem;
+    --titre: 'Rubik', Arial, sans-serif;
+    --texte: 'IBM Plex Sans', Arial, sans-serif;
+
+    position: relative;
+    isolation: isolate;
+    max-width: 1140px;
+    margin-inline: auto;
+    padding: 24px 16px 48px;
+    font-family: var(--texte);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Deux grosses taches de couleur très floues, derrière le contenu */
+.page-cgu::before,
+.page-cgu::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.page-cgu::before {
+    width: 600px;
+    height: 600px;
+    left: -10%;
+    top: 40%;
+    background: rgba(225, 118, 100, 0.38); /* corail */
+}
+
+.page-cgu::after {
+    width: 640px;
+    height: 640px;
+    right: -8%;
+    top: -10%;
+    background: rgba(47, 115, 112, 0.36); /* teal */
+}
+
+.page-cgu h1 {
+    font-family: var(--titre);
+    font-weight: 500;
 }
 
 /* ----- Carte de droite : un seul texte affiché à la fois ----- */
@@ -15,11 +61,24 @@
     padding: 20px;
     font-size: 1.0625rem; /* 17px */
     line-height: 1.65;
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid rgba(30, 57, 86, 0.1);
-    border-radius: 20px;
-    box-shadow: 0 10px 32px rgba(30, 57, 86, 0.08);
     counter-reset: rubrique;
+
+    /* Le verre (repris de .cx-verre dans compte.css) */
+    border-radius: 28px;
+    background: linear-gradient(145deg, rgba(244, 230, 216, 0.5), rgba(234, 219, 203, 0.26));
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    -webkit-backdrop-filter: blur(30px) saturate(1.6);
+    backdrop-filter: blur(30px) saturate(1.6);
+    box-shadow: 0 40px 90px -40px rgba(30, 57, 86, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.75),
+                inset 0 -1px 0 rgba(180, 150, 120, 0.18);
+}
+
+/* Navigateur sans le flou (rare) : fond beige plein, toujours lisible */
+@supports not (backdrop-filter: blur(1px)) {
+    .texte-cgu {
+        background-color: #F1E4D7;
+    }
 }
 
 .texte-cgu p,
@@ -44,9 +103,9 @@
 .en-bref h2,
 .rubrique-cgu h2 {
     margin: 0 0 1.25rem;
-    font-family: var(--police-titres);
+    font-family: var(--titre);
     font-size: 1.6rem;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.25;
     color: var(--couleur-marine);
 }
@@ -206,6 +265,10 @@
 
 /* ----- 600px et plus ----- */
 @media (min-width: 600px) {
+    .page-cgu {
+        padding-inline: 24px;
+    }
+
     .texte-cgu {
         padding: 32px;
     }
@@ -220,8 +283,8 @@
 @media (min-width: 1024px) {
     .page-cgu {
         display: grid;
-        grid-template-columns: 260px minmax(0, 760px);
-        column-gap: 40px;
+        grid-template-columns: 260px minmax(0, 1fr);
+        column-gap: 32px;
         align-items: start;
     }
 
@@ -261,12 +324,19 @@
         display: block;
     }
 
+    .page-cgu::before,
+    .page-cgu::after {
+        display: none;
+    }
+
     .texte-cgu {
         max-width: none;
         padding: 0;
         background: none;
         border: 0;
         box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
     }
 
     .texte-cgu [hidden] {

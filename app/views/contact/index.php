@@ -1,10 +1,11 @@
 <?php
 /**
  * Page Contact : orienter le visiteur (FAQ, proposer une pépite), puis recueillir son message.
- * Le formulaire est affiché mais désactivé tant que $envoiActif vaut false.
+ * Le formulaire est utilisable à l'écran, mais tant que $envoiActif vaut false rien n'est envoyé :
+ * le bouton « Envoyer » affiche seulement un message « pas encore disponible » (voir le script en bas).
  */
 
-$envoiActif = false;                 // passera à true quand l'envoi sera codé
+$envoiActif = false;                 // passera à true quand l'envoi sera codé (le script en bas ne bloquera plus rien)
 $erreurs    = $erreurs ?? [];        // ex. ['email' => 'Indique une adresse e-mail valide…']
 $saisie     = $saisie ?? [];         // valeurs déjà saisies, à réafficher après une erreur
 $envoye     = $envoye ?? false;      // true après un envoi réussi
@@ -73,16 +74,12 @@ $decritMessage = 'aide-motif' . (isset($erreurs['message']) ? ' erreur-message' 
             <p role="status" class="confirmation">Merci, ton message a bien été envoyé.</p>
             <p class="retour-accueil"><a href="?route=accueil">Retour à l'accueil</a></p>
 <?php else: ?>
-<?php if ($envoiActif === false): ?>
-            <p class="bandeau-info">L'envoi de messages n'est pas encore disponible. En attendant, la <a href="?route=faq">FAQ</a> répond aux questions les plus courantes.</p>
-<?php endif; ?>
-
-            <form method="post" action="?route=contact" novalidate>
+            <form method="post" action="?route=contact" novalidate<?= $envoiActif ? '' : ' data-envoi-inactif' ?>>
                 <?= champCsrf() ?>
-                <fieldset class="champs-contact"<?= $envoiActif ? '' : ' disabled' ?>>
+                <fieldset class="champs-contact">
 
                     <div class="champ champ-motif">
-                        <label for="motif">Motif</label>
+                        <label for="motif">Motif <span class="requis" aria-hidden="true">*</span></label>
                         <select id="motif" name="motif" required aria-describedby="<?= e($decritMotif) ?>"<?= isset($erreurs['motif']) ? ' aria-invalid="true"' : '' ?>>
                             <option value="">Choisis un motif</option>
 <?php foreach ($motifs as $codeMotif => [$libelleMotif, $aideMotif]): ?>
@@ -98,7 +95,7 @@ $decritMessage = 'aide-motif' . (isset($erreurs['message']) ? ' erreur-message' 
 
                     <div class="ligne-champs">
                         <div class="champ">
-                            <label for="nom">Ton nom</label>
+                            <label for="nom">Nom <span class="requis" aria-hidden="true">*</span></label>
                             <input type="text" id="nom" name="nom" maxlength="100" autocomplete="name" required value="<?= e($valeurNom) ?>"<?= $decritNom !== '' ? ' aria-invalid="true" aria-describedby="' . $decritNom . '"' : '' ?>>
 <?php if (isset($erreurs['nom'])): ?>
                             <p class="erreur-champ" id="erreur-nom"><?= e($erreurs['nom']) ?></p>
@@ -106,8 +103,8 @@ $decritMessage = 'aide-motif' . (isset($erreurs['message']) ? ' erreur-message' 
                         </div>
 
                         <div class="champ">
-                            <label for="email">Ton adresse e-mail</label>
-                            <input type="email" id="email" name="email" maxlength="255" autocomplete="email" required value="<?= e($valeurEmail) ?>"<?= $decritEmail !== '' ? ' aria-invalid="true" aria-describedby="' . $decritEmail . '"' : '' ?>>
+                            <label for="email">E-mail <span class="requis" aria-hidden="true">*</span></label>
+                            <input type="email" id="email" name="email" maxlength="255" autocomplete="email" placeholder="vous@exemple.fr" required value="<?= e($valeurEmail) ?>"<?= $decritEmail !== '' ? ' aria-invalid="true" aria-describedby="' . $decritEmail . '"' : '' ?>>
 <?php if (isset($erreurs['email'])): ?>
                             <p class="erreur-champ" id="erreur-email"><?= e($erreurs['email']) ?></p>
 <?php endif; ?>
@@ -115,14 +112,15 @@ $decritMessage = 'aide-motif' . (isset($erreurs['message']) ? ' erreur-message' 
                     </div>
 
                     <div class="champ">
-                        <label for="message">Ton message</label>
-                        <textarea id="message" name="message" rows="7" maxlength="5000" required aria-describedby="<?= e($decritMessage) ?>"<?= isset($erreurs['message']) ? ' aria-invalid="true"' : '' ?>><?= e($valeurMessage) ?></textarea>
+                        <label for="message">Message <span class="requis" aria-hidden="true">*</span></label>
+                        <textarea id="message" name="message" rows="4" maxlength="5000" required aria-describedby="<?= e($decritMessage) ?>"<?= isset($erreurs['message']) ? ' aria-invalid="true"' : '' ?>><?= e($valeurMessage) ?></textarea>
 <?php if (isset($erreurs['message'])): ?>
                         <p class="erreur-champ" id="erreur-message"><?= e($erreurs['message']) ?></p>
 <?php endif; ?>
                     </div>
 
                     <button type="submit" class="bouton-envoyer">Envoyer le message</button>
+                    <p class="envoi-indispo" id="envoi-indispo" role="status" hidden>L'envoi de messages n'est pas encore disponible. En attendant, la <a href="?route=faq">FAQ</a> répond aux questions les plus courantes.</p>
 
                     <p class="note-donnees">Les informations de ce formulaire servent uniquement à traiter ta demande et sont conservées un an. En savoir plus : <a href="?route=cgu#donnees-personnelles">Données personnelles</a>.</p>
 
@@ -134,3 +132,18 @@ $decritMessage = 'aide-motif' . (isset($erreurs['message']) ? ' erreur-message' 
     </div>
 
 </div>
+
+<?php if ($envoiActif === false): ?>
+<script>
+/* L'envoi n'est pas encore codé : le bouton (ou la touche Entrée) affiche un message au lieu d'envoyer. */
+(function () {
+    var formulaire = document.querySelector('form[data-envoi-inactif]');
+    var message = document.getElementById('envoi-indispo');
+    if (!formulaire || !message) { return; }
+    formulaire.addEventListener('submit', function (evenement) {
+        evenement.preventDefault();
+        message.hidden = false;
+    });
+})();
+</script>
+<?php endif; ?>
