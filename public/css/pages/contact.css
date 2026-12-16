@@ -1,122 +1,354 @@
+/* ==========================================================================
+   Page Contact : une grande carte arrondie en deux colonnes, comme la page
+   Inscription du site.
+   - à gauche : les informations de contact (titre, raccourcis, et la phrase
+     d'introduction posée en bas, comme la légende d'une photo) ;
+   - à droite : le formulaire.
+   Sur petit écran, les deux parties s'empilent (informations d'abord).
+   ========================================================================== */
+
 .page-contact {
-    max-width: 1000px;
-    margin: 0 auto;
+    max-width: 1040px;
+    margin-inline: auto;
+    padding-bottom: 3rem;
 }
 
-.intro-contact {
-    padding: 1.5rem 0 1rem;
+.carte-contact {
+    display: grid;
+    gap: 16px;
+    margin-top: 1.5rem;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 28px;
+    box-shadow: 0 12px 40px rgba(30, 57, 86, 0.1);
 }
 
-.intro-contact h1 {
-    margin: 0 0 0.5rem;
-    font-size: clamp(2.2rem, 8vw, 3.5rem);
-    line-height: 1.1;
+/* ----- Partie gauche : titre + formulaire ----- */
+.panneau-contact {
+    min-width: 0;
+    padding: 20px 12px;
 }
 
-.intro-contact > p:last-child {
-    max-width: 58ch;
+.panneau-contact h2 {
+    margin: 0 0 1.25rem;
+    font-family: var(--police-texte);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--couleur-marine);
+}
+
+.bandeau-info {
+    margin: 0 0 1.5rem;
+    padding: 12px 16px;
+    background: var(--couleur-creme);
+    border-left: 4px solid var(--couleur-teal);
+    border-radius: 0 12px 12px 0;
+}
+
+.confirmation {
+    margin: 0 0 1rem;
+    padding: 12px 16px;
+    border-left: 4px solid var(--couleur-teal);
+    font-weight: 600;
+}
+
+.retour-accueil {
     margin: 0;
-    font-size: 1.1rem;
 }
 
-.surtitre {
-    margin: 0 0 0.5rem;
-    color: var(--couleur-terracotta);
+/* ----- Partie gauche : panneau marine, texte en bas ----- */
+.infos-contact {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    min-width: 0;
+    padding: 24px;
+    border-radius: 20px;
+    color: var(--couleur-blanc);
+    background-color: var(--couleur-marine);
+    overflow: hidden;
+}
+
+/* Un soleil couchant (clin d'œil au logo) et son reflet, purement décoratifs.
+   Affichés seulement sur grand écran : en colonne étroite ils gêneraient la lecture. */
+.infos-contact::before {
+    display: none;
+    content: "";
+    position: absolute;
+    top: calc(27% + 64px);
+    right: 14%;
+    width: 38%;
+    height: 22px;
+    background: repeating-linear-gradient(
+        180deg,
+        rgba(225, 118, 100, 0.55) 0 2px,
+        transparent 2px 7px
+    );
+    pointer-events: none;
+}
+
+.infos-contact > * {
+    position: relative; /* au-dessus du décor */
+}
+
+/* Titre de la page, posé sur le fond marine */
+.infos-contact .entete-page {
+    margin: 0;
+}
+
+.infos-contact .entete-page h1 {
+    font-size: clamp(2.25rem, 6vw, 3rem);
+    color: var(--couleur-blanc);
+}
+
+.infos-contact .surtitre {
+    color: var(--couleur-corail);
+}
+
+.infos-bas {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.infos-contact .chapo {
+    max-width: 34ch;
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--couleur-blanc);
+}
+
+/* ----- Raccourcis « Avant de nous écrire » ----- */
+.raccourcis-contact h2 {
+    margin: 0 0 0.75rem;
+    font-family: var(--police-texte);
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-}
-
-.contact-contenu {
-    display: grid;
-    gap: 1rem;
-}
-
-.carte-contact,
-.carte-contact-info {
-    padding: 1.25rem;
-    background: var(--couleur-blanc);
-    border-radius: var(--rayon-coins);
-}
-
-.carte-contact h2,
-.carte-contact-info h2 {
-    margin: 0 0 0.75rem;
-    font-size: 1.5rem;
-}
-
-.note-formulaire {
-    padding: 0.75rem 1rem;
-    margin: 0 0 1.25rem;
-    background: var(--couleur-creme);
-    border-left: 4px solid var(--couleur-teal);
-    border-radius: 0 var(--rayon-coins) var(--rayon-coins) 0;
-    font-size: 0.92rem;
-}
-
-.formulaire-contact {
-    max-width: none;
-}
-
-.formulaire-contact .champ {
-    margin-bottom: 1rem;
-}
-
-.formulaire-contact input,
-.formulaire-contact textarea {
-    width: 100%;
-}
-
-.formulaire-contact input:focus,
-.formulaire-contact textarea:focus {
-    outline: 3px solid var(--couleur-corail);
-    outline-offset: 2px;
-}
-
-.formulaire-contact button[disabled] {
-    background: var(--couleur-marine);
-    cursor: not-allowed;
-    opacity: 0.65;
-}
-
-.carte-contact-info {
-    background: var(--couleur-marine);
-    color: var(--couleur-blanc);
-}
-
-.carte-contact-info h2 {
-    color: var(--couleur-blanc);
-}
-
-.carte-contact-info p {
-    margin: 0 0 0.75rem;
-}
-
-.carte-contact-info p:last-child {
-    margin-bottom: 0;
-}
-
-.repere-contact {
-    display: inline-block;
-    margin-bottom: 0.5rem;
     color: var(--couleur-corail);
-    font-size: 1.5rem;
 }
 
-@media (min-width: 768px) {
-    .intro-contact {
-        padding-top: 2rem;
+.raccourcis-liste {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.raccourci-contact {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "titre fleche"
+        "phrase fleche";
+    align-items: center;
+    column-gap: 1rem;
+    min-height: 48px;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    color: var(--couleur-blanc);
+    text-decoration: none;
+}
+
+.raccourci-contact strong {
+    grid-area: titre;
+    font-weight: 700;
+}
+
+.raccourci-phrase {
+    grid-area: phrase;
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    opacity: 0.9;
+}
+
+.raccourci-fleche {
+    grid-area: fleche;
+    font-size: 1.25rem;
+}
+
+/* Texte toujours blanc : on force aussi l'état « lien déjà visité », sinon le style
+   par défaut des liens (plus prioritaire qu'une simple classe) le rend sombre sur le fond marine */
+.infos-contact a.raccourci-contact,
+.infos-contact a.raccourci-contact:visited,
+.infos-contact a.raccourci-contact:hover,
+.infos-contact a.raccourci-contact:focus-visible {
+    color: var(--couleur-blanc);
+}
+
+.infos-contact .raccourci-contact strong,
+.infos-contact .raccourci-phrase,
+.infos-contact .raccourci-fleche {
+    color: inherit;
+}
+
+.raccourci-contact:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.raccourci-contact:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.15em;
+}
+
+/* Sur le fond marine, le contour du clavier est blanc (le vert canard s'y voit mal) */
+.infos-contact a:focus-visible {
+    outline-color: var(--couleur-blanc);
+}
+
+/* ----- Formulaire ----- */
+.champs-contact {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.champ {
+    display: block; /* annule le flex et le gap de style.css */
+    margin-bottom: 1.25rem;
+}
+
+.champ label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid rgba(30, 57, 86, 0.22);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    font-family: var(--police-texte);
+    font-size: 1rem; /* 1rem minimum : sinon les iPhone zooment sur la page */
+    color: var(--couleur-marine);
+}
+
+.champ textarea {
+    resize: vertical;
+}
+
+.champ [aria-invalid="true"] {
+    padding: 12px 13px; /* la bordure passe de 1px à 2px, le champ garde la même taille */
+    border: 2px solid var(--couleur-terracotta);
+}
+
+.champs-contact :disabled {
+    background: var(--fond-creme-fonce);
+    color: rgba(30, 57, 86, 0.6);
+    cursor: not-allowed;
+}
+
+.champ-motif {
+    margin-bottom: 0.5rem;
+}
+
+.aide-champ {
+    margin: 0 0 1.25rem;
+    font-size: 0.9rem;
+}
+
+.erreur-champ {
+    margin: 0.4rem 0 0;
+    font-size: 0.9rem;
+    color: var(--couleur-terracotta);
+}
+
+.ligne-champs {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.bouton-envoyer {
+    display: block;
+    width: 100%;
+    padding: 14px 24px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--couleur-terracotta);
+    color: var(--couleur-blanc);
+    font-family: var(--police-texte);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Désactivé : même couleur, atténuée (écrase le fond gris des champs désactivés) */
+.bouton-envoyer:disabled {
+    background: var(--couleur-terracotta);
+    color: var(--couleur-blanc);
+    opacity: 0.55;
+}
+
+.note-donnees {
+    margin: 1.25rem 0 0;
+    font-size: 0.9rem;
+}
+
+/* ----- 600px et plus ----- */
+@media (min-width: 600px) {
+    .carte-contact {
+        padding: 16px;
     }
 
-    .contact-contenu {
-        grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 0.8fr);
-        align-items: start;
-        gap: 1.5rem;
+    .panneau-contact {
+        padding: 28px 24px;
     }
 
-    .carte-contact,
-    .carte-contact-info {
-        padding: 1.75rem;
+    .infos-contact {
+        padding: 32px;
+    }
+
+    .raccourcis-liste {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ligne-champs {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 1rem;
+    }
+}
+
+/* ----- 900px et plus : formulaire à gauche, panneau marine à droite ----- */
+@media (min-width: 900px) {
+    .carte-contact {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: 24px;
+        padding: 20px;
+    }
+
+    .panneau-contact {
+        padding: 36px 28px;
+    }
+
+    .infos-contact {
+        min-height: 560px;
+        background:
+            radial-gradient(circle at 70% 27%, var(--couleur-corail) 0 52px, transparent 53px),
+            linear-gradient(180deg, rgba(30, 57, 86, 0.92) 0%, var(--couleur-marine) 100%);
+        background-color: var(--couleur-marine);
+    }
+
+    .infos-contact::before {
+        display: block;
+    }
+
+    /* Dans la colonne étroite, les raccourcis s'empilent */
+    .raccourcis-liste {
+        grid-template-columns: 1fr;
     }
 }
