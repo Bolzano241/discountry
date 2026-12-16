@@ -133,3 +133,26 @@ INSERT INTO photo_lieu (chemin, ordre, id_lieu)
 -- https://commons.wikimedia.org/wiki/File:La_Sucri%C3%A8re_%28Lyon_Confluence%29_%2810749376854%29.jpg
 INSERT INTO photo_lieu (chemin, ordre, id_lieu)
   VALUES ('img/villes/lyon/le-sucre-3.jpg', 2, (SELECT id_lieu FROM lieu WHERE nom = 'Le Sucre'));
+-- Paris : 3 nouvelles photos pour le grand panneau (nouvelles photos 15/12/26)
+INSERT INTO photo_ville (chemin, legende, ordre, id_ville) VALUES
+  ('img/villes/paris/paris-4.jpg', 'Paris', 3, (SELECT id_ville FROM ville WHERE nom = 'Paris')),
+  ('img/villes/paris/paris-5.jpg', 'Paris', 4, (SELECT id_ville FROM ville WHERE nom = 'Paris')),
+  ('img/villes/paris/paris-6.jpg', 'Paris', 5, (SELECT id_ville FROM ville WHERE nom = 'Paris'));
+-- Lyon : 3 nouvelles photos pour le grand panneau
+INSERT INTO photo_ville (chemin, legende, ordre, id_ville) VALUES
+  ('img/villes/lyon/lyon-4.jpg', 'Lyon', 3, (SELECT id_ville FROM ville WHERE nom = 'Lyon')),
+  ('img/villes/lyon/lyon-5.jpg', 'Lyon', 4, (SELECT id_ville FROM ville WHERE nom = 'Lyon')),
+  ('img/villes/lyon/lyon-6.jpg', 'Lyon', 5, (SELECT id_ville FROM ville WHERE nom = 'Lyon'));
+-- Chez Gladines (Paris)
+INSERT INTO photo_lieu (chemin, ordre, id_lieu) VALUES
+  ('img/villes/paris/gladines-1.jpg', 0, (SELECT id_lieu FROM lieu WHERE nom = 'Chez Gladines')),
+  ('img/villes/paris/gladines-2.jpg', 1, (SELECT id_lieu FROM lieu WHERE nom = 'Chez Gladines'));
+-- Café Comptoir Abel (Lyon)
+INSERT INTO photo_lieu (chemin, ordre, id_lieu) VALUES
+  ('img/villes/lyon/comptoir-abel-1.jpg', 0, (SELECT id_lieu FROM lieu WHERE nom = 'Café Comptoir Abel')),
+  ('img/villes/lyon/comptoir-abel-2.jpg', 1, (SELECT id_lieu FROM lieu WHERE nom = 'Café Comptoir Abel')),
+  ('img/villes/lyon/comptoir-abel-3.jpg', 2, (SELECT id_lieu FROM lieu WHERE nom = 'Café Comptoir Abel'));
+-- Le Sonic (Lyon)
+INSERT INTO photo_lieu (chemin, ordre, id_lieu) VALUES
+  ('img/villes/lyon/le-sonic-1.jpg', 0, (SELECT id_lieu FROM lieu WHERE nom = 'Le Sonic')),
+  ('img/villes/lyon/le-sonic-2.jpg', 1, (SELECT id_lieu FROM lieu WHERE nom = 'Le Sonic'));
