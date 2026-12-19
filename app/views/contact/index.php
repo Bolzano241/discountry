@@ -1,41 +1,29 @@
 <?php
 /**
  * Page Contact : orienter le visiteur (FAQ, proposer une pépite), puis recueillir son message.
- * Le formulaire est utilisable à l'écran, mais tant que $envoiActif vaut false rien n'est envoyé :
- * le bouton « Envoyer » affiche seulement un message « pas encore disponible » (voir le script en bas).
+ * Reçoit de ContactController::index() : $request (la ContactRequest : ancien() pour les valeurs
+ * déjà saisies, erreur() pour les messages). Les motifs viennent de ContactRequest::MOTIFS.
+ * Un envoi réussi redirige vers cette page avec un message de confirmation (voir le contrôleur).
  */
 
-$envoiActif = false;                 // passera à true quand l'envoi sera codé (le script en bas ne bloquera plus rien)
-$erreurs    = $erreurs ?? [];        // ex. ['email' => 'Indique une adresse e-mail valide…']
-$saisie     = $saisie ?? [];         // valeurs déjà saisies, à réafficher après une erreur
-$envoye     = $envoye ?? false;      // true après un envoi réussi
-
-// Les 7 motifs : valeur courte => [libellé affiché, phrase d'aide]
-$motifs = [
-    'question'    => ['Une question sur Discountry', 'Pose ta question en quelques lignes.'],
-    'compte'      => ['Un problème avec mon compte', 'Indique l\'adresse e-mail de ton compte et décris le problème. Ne communique jamais ton mot de passe.'],
-    'erreur-lieu' => ['Une erreur sur un lieu ou une ville', 'Indique le nom du lieu, la ville et l\'information à corriger.'],
-    'moderation'  => ['Une décision de modération', 'Indique la contribution concernée. Ton message sera lu par l\'équipe, sans garantie de réexamen de la décision.'],
-    'donnees'     => ['Mes données personnelles', 'Précise ta demande (accès, rectification, suppression...) et l\'adresse e-mail de ton compte.'],
-    'retrait'     => ['Le retrait d\'un contenu qui me concerne', 'Indique le contenu concerné et la raison de ta demande. Chaque demande est examinée.'],
-    'autre'       => ['Autre', 'Décris ta demande en quelques lignes.'],
-];
+$motifs = ContactRequest::MOTIFS;
 
 // Pré-remplissage : ce qui a été saisi, sinon les infos du membre connecté, sinon vide
 $membreConnecte = isset($utilisateur) && $utilisateur !== null;
 
-$valeurNom = $saisie['nom']
-    ?? ($membreConnecte ? trim(($utilisateur['prenom'] ?? '') . ' ' . ($utilisateur['nom'] ?? '')) : '');
-$valeurEmail = $saisie['email']
-    ?? ($membreConnecte ? ($utilisateur['email'] ?? '') : '');
-$valeurMotif = $saisie['motif'] ?? '';
-$valeurMessage = $saisie['message'] ?? '';
+$nomParDefaut = $membreConnecte ? trim(($utilisateur['prenom'] ?? '') . ' ' . ($utilisateur['nom'] ?? '')) : '';
+$emailParDefaut = $membreConnecte ? ($utilisateur['email'] ?? '') : '';
+
+$valeurNom     = $request->ancien('nom', $nomParDefaut);
+$valeurEmail   = $request->ancien('email', $emailParDefaut);
+$valeurMotif   = $request->ancien('motif');
+$valeurMessage = $request->ancien('message');
 
 // Les attributs aria-describedby de chaque champ (aide du motif + erreur éventuelle)
-$decritNom     = isset($erreurs['nom']) ? 'erreur-nom' : '';
-$decritEmail   = isset($erreurs['email']) ? 'erreur-email' : '';
-$decritMotif   = 'aide-motif' . (isset($erreurs['motif']) ? ' erreur-motif' : '');
-$decritMessage = 'aide-motif' . (isset($erreurs['message']) ? ' erreur-message' : '');
+$decritNom     = $request->erreur('nom') !== null ? 'erreur-nom' : '';
+$decritEmail   = $request->erreur('email') !== null ? 'erreur-email' : '';
+$decritMotif   = 'aide-motif' . ($request->erreur('motif') !== null ? ' erreur-motif' : '');
+$decritMessage = 'aide-motif' . ($request->erreur('message') !== null ? ' erreur-message' : '');
 ?>
 <div class="page-contact">
     <div class="carte-contact">
@@ -70,24 +58,20 @@ $decritMessage = 'aide-motif' . (isset($erreurs['message']) ? ' erreur-message' 
         <section class="panneau-contact">
             <h2>Écrire à l'équipe</h2>
 
-<?php if ($envoye === true): ?>
-            <p role="status" class="confirmation">Merci, ton message a bien été envoyé.</p>
-            <p class="retour-accueil"><a href="?route=accueil">Retour à l'accueil</a></p>
-<?php else: ?>
-            <form method="post" action="?route=contact" novalidate<?= $envoiActif ? '' : ' data-envoi-inactif' ?>>
+            <form method="post" action="?route=contact" novalidate>
                 <?= champCsrf() ?>
                 <fieldset class="champs-contact">
 
                     <div class="champ champ-motif">
                         <label for="motif">Motif <span class="requis" aria-hidden="true">*</span></label>
-                        <select id="motif" name="motif" required aria-describedby="<?= e($decritMotif) ?>"<?= isset($erreurs['motif']) ? ' aria-invalid="true"' : '' ?>>
+                        <select id="motif" name="motif" required aria-describedby="<?= e($decritMotif) ?>"<?= $request->erreur('motif') !== null ? ' aria-invalid="true"' : '' ?>>
                             <option value="">Choisis un motif</option>
 <?php foreach ($motifs as $codeMotif => [$libelleMotif, $aideMotif]): ?>
                             <option value="<?= e($codeMotif) ?>" data-aide="<?= e($aideMotif) ?>"<?= $valeurMotif === $codeMotif ? ' selected' : '' ?>><?= e($libelleMotif) ?></option>
 <?php endforeach; ?>
                         </select>
-<?php if (isset($erreurs['motif'])): ?>
-                        <p class="erreur-champ" id="erreur-motif"><?= e($erreurs['motif']) ?></p>
+<?php if ($request->erreur('motif') !== null): ?>
+                        <p class="erreur-champ" id="erreur-motif"><?= e($request->erreur('motif')) ?></p>
 <?php endif; ?>
                     </div>
 
@@ -97,53 +81,43 @@ $decritMessage = 'aide-motif' . (isset($erreurs['message']) ? ' erreur-message' 
                         <div class="champ">
                             <label for="nom">Nom <span class="requis" aria-hidden="true">*</span></label>
                             <input type="text" id="nom" name="nom" maxlength="100" autocomplete="name" required value="<?= e($valeurNom) ?>"<?= $decritNom !== '' ? ' aria-invalid="true" aria-describedby="' . $decritNom . '"' : '' ?>>
-<?php if (isset($erreurs['nom'])): ?>
-                            <p class="erreur-champ" id="erreur-nom"><?= e($erreurs['nom']) ?></p>
+<?php if ($request->erreur('nom') !== null): ?>
+                            <p class="erreur-champ" id="erreur-nom"><?= e($request->erreur('nom')) ?></p>
 <?php endif; ?>
                         </div>
 
                         <div class="champ">
                             <label for="email">E-mail <span class="requis" aria-hidden="true">*</span></label>
                             <input type="email" id="email" name="email" maxlength="255" autocomplete="email" placeholder="vous@exemple.fr" required value="<?= e($valeurEmail) ?>"<?= $decritEmail !== '' ? ' aria-invalid="true" aria-describedby="' . $decritEmail . '"' : '' ?>>
-<?php if (isset($erreurs['email'])): ?>
-                            <p class="erreur-champ" id="erreur-email"><?= e($erreurs['email']) ?></p>
+<?php if ($request->erreur('email') !== null): ?>
+                            <p class="erreur-champ" id="erreur-email"><?= e($request->erreur('email')) ?></p>
 <?php endif; ?>
                         </div>
                     </div>
 
                     <div class="champ">
                         <label for="message">Message <span class="requis" aria-hidden="true">*</span></label>
-                        <textarea id="message" name="message" rows="4" maxlength="5000" required aria-describedby="<?= e($decritMessage) ?>"<?= isset($erreurs['message']) ? ' aria-invalid="true"' : '' ?>><?= e($valeurMessage) ?></textarea>
-<?php if (isset($erreurs['message'])): ?>
-                        <p class="erreur-champ" id="erreur-message"><?= e($erreurs['message']) ?></p>
+                        <textarea id="message" name="message" rows="4" maxlength="5000" required aria-describedby="<?= e($decritMessage) ?>"<?= $request->erreur('message') !== null ? ' aria-invalid="true"' : '' ?>><?= e($valeurMessage) ?></textarea>
+<?php if ($request->erreur('message') !== null): ?>
+                        <p class="erreur-champ" id="erreur-message"><?= e($request->erreur('message')) ?></p>
 <?php endif; ?>
                     </div>
 
+                    <!-- Champ piège : invisible pour une personne, les robots le remplissent (voir ContactController) -->
+                    <div class="piege" aria-hidden="true">
+                        <label for="site_web">Ne pas remplir</label>
+                        <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off">
+                    </div>
+
                     <button type="submit" class="bouton-envoyer">Envoyer le message</button>
-                    <p class="envoi-indispo" id="envoi-indispo" role="status" hidden>L'envoi de messages n'est pas encore disponible. En attendant, la <a href="?route=faq">FAQ</a> répond aux questions les plus courantes.</p>
 
                     <p class="note-donnees">Les informations de ce formulaire servent uniquement à traiter ta demande et sont conservées un an. En savoir plus : <a href="?route=cgu#donnees-personnelles">Données personnelles</a>.</p>
 
                 </fieldset>
             </form>
-<?php endif; ?>
         </section>
 
     </div>
 
 </div>
 
-<?php if ($envoiActif === false): ?>
-<script>
-/* L'envoi n'est pas encore codé : le bouton (ou la touche Entrée) affiche un message au lieu d'envoyer. */
-(function () {
-    var formulaire = document.querySelector('form[data-envoi-inactif]');
-    var message = document.getElementById('envoi-indispo');
-    if (!formulaire || !message) { return; }
-    formulaire.addEventListener('submit', function (evenement) {
-        evenement.preventDefault();
-        message.hidden = false;
-    });
-})();
-</script>
-<?php endif; ?>

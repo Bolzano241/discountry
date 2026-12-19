@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Pages du backoffice ajoutées par Patricia : messages de contact, et modification
+   des CGU et des mentions légales. Les tableaux, boutons et formulaires de base
+   (.table-admin, .bouton, .formulaire…) viennent de style.css, comme pour la FAQ.
+   ========================================================================== */
+
+.menu-admin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 1.5rem;
+}
+
+.menu-admin a {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid var(--filet-page, rgba(30, 57, 86, 0.15));
+    border-radius: 999px;
+    color: var(--couleur-marine);
+    text-decoration: none;
+}
+
+.menu-admin a:hover {
+    border-color: var(--couleur-teal);
+    color: var(--couleur-teal);
+}
+
+.menu-admin a[aria-current="page"] {
+    background: var(--couleur-marine);
+    border-color: var(--couleur-marine);
+    color: var(--couleur-blanc);
+}
+
+.admin-contenu {
+    min-width: 0;
+}
+
+.admin-chapo {
+    max-width: 70ch;
+    margin: 0 0 1.5rem;
+}
+
+.petit {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ----- Messages de contact ----- */
+.message-non-lu td {
+    font-weight: 600;
+}
+
+.badge-non-lu {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--couleur-terracotta);
+    color: var(--couleur-blanc);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.infos-message {
+    margin: 0 0 1.5rem;
+}
+
+.infos-message div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--filet-page, rgba(30, 57, 86, 0.15));
+}
+
+.infos-message dt {
+    min-width: 6rem;
+    font-weight: 700;
+}
+
+.infos-message dd {
+    margin: 0;
+}
+
+.texte-message {
+    max-width: 70ch;
+    margin: 0 0 1.5rem;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: var(--fond-creme-fonce, rgba(30, 57, 86, 0.06));
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.actions-message {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+/* ----- Modification d'une page ----- */
+.zone-texte {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.aide-format {
+    margin: 0 0 1.5rem;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--fond-creme-fonce, rgba(30, 57, 86, 0.06));
+}
+
+.aide-format summary {
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.aide-format code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(30, 57, 86, 0.1);
+    font-size: 0.9em;
+}
+
+/* Le formulaire de modification d'une page utilise toute la largeur : le texte est long */
+.admin-contenu .formulaire {
+    max-width: none;
+}
+
+.admin-contenu .actions-admin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+}

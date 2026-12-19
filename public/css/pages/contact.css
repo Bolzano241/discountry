@@ -1,4 +1,4 @@
-* ==========================================================================
+/* ==========================================================================
    Page Contact : thème verre, comme les pages Connexion, Inscription et Villes.
    - fond beige, en-tête et pied en verre : body.theme-verre (style.css, section 13),
      activé par theme: 'verre' dans ContactController ;
@@ -370,4 +370,13 @@
     .raccourcis-liste {
         grid-template-columns: 1fr;
     }
+}
+
+/* Champ piège anti-robots : sorti de l'écran (display:none, lui, serait ignoré par certains robots) */
+.piege {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
 }

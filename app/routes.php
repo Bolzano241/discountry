@@ -39,6 +39,14 @@ $routes = [
     'admin/faq/modifier'  => ['FaqController', 'adminModifier'],   // + &id=…
     'admin/faq/supprimer' => ['FaqController', 'adminSupprimer'],  // formulaire POST uniquement
 
+    // --- Backoffice : messages de contact, CGU et mentions légales (Patricia) --
+    'admin/messages'            => ['ContactController', 'adminListe'],
+    'admin/messages/voir'       => ['ContactController', 'adminVoir'],       // + &id=…
+    'admin/messages/lu'         => ['ContactController', 'adminLu'],         // formulaire POST uniquement
+    'admin/messages/supprimer'  => ['ContactController', 'adminSupprimer'],  // formulaire POST uniquement
+    'admin/pages'               => ['PageController', 'adminListe'],
+    'admin/pages/modifier'      => ['PageController', 'adminModifier'],      // + &code=cgu ou mentions_legales
+
     // --- Cédric ---------------------------------------------------------------
     'proposer'          => ['PropositionController', 'ajouter'],
     'moderation/propositions' => ['PropositionController', 'moderationListe'],
