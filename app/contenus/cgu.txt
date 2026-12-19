@@ -1,0 +1,174 @@
+## En bref {#en-bref}
+
+- Discountry est gratuit, et le classement des lieux ne s'achète pas.
+- Vous pouvez tout consulter sans compte. Un compte, à partir de 15 ans, permet de contribuer.
+- Votre pseudo est public ; votre nom, votre prénom et votre adresse e-mail ne sont jamais affichés.
+- Chaque pépite proposée est vérifiée par un modérateur, qui la publie ou la refuse en indiquant un motif.
+- Vous restez propriétaire de vos photos et de vos textes ; vous autorisez seulement Discountry à les héberger, à les adapter techniquement et à les afficher sur le site.
+
+## Présentation et acceptation {#presentation}
+
+Discountry est un guide gratuit des villes françaises, vues par celles et ceux qui y vivent. On y découvre des lieux **célèbres**, choisis par l'équipe, et des **pépites**, des endroits moins connus proposés par les membres et vérifiés par des modérateurs.
+
+Discountry ne vend rien et ne réserve rien : chaque fiche renvoie vers le site officiel du lieu ou sa page de réservation. Le classement des lieux ne s'achète pas : aucune option, aucun rôle et aucun paiement ne modifie les notes, le statut ou la position d'un lieu.
+
+Discountry est édité, conçu et réalisé par **404 Studios**, une équipe d'étudiants de l'ISEP.
+
+En utilisant Discountry, vous acceptez les présentes conditions. La création d'un compte suppose de les avoir lues et acceptées.
+
+## Accès au site {#acces}
+
+Discountry est accessible gratuitement. Sans compte, vous pouvez consulter les villes, les fiches des lieux, la FAQ et les pages d'information. Un compte est nécessaire pour contribuer.
+
+404 Studios s'efforce de maintenir le site accessible, sans pouvoir garantir une disponibilité continue : une maintenance, une mise à jour ou un incident technique peuvent l'interrompre.
+
+## Le compte membre {#compte}
+
+**Qui peut créer un compte.** La création d'un compte est réservée aux personnes âgées d'au moins 15 ans.
+
+**Les informations demandées.** À l'inscription, nous vous demandons votre nom, votre prénom, un pseudo, votre adresse e-mail et un mot de passe. Ces informations doivent être exactes.
+
+**Ce qui est public.** Votre pseudo est public : il apparaît sur vos contributions. Votre nom, votre prénom et votre adresse e-mail ne sont jamais affichés sur le site.
+
+**Votre mot de passe.** Il est personnel. Ne le communiquez à personne : l'équipe ne vous le demandera jamais. Il est enregistré sous forme hachée, jamais en clair.
+
+**L'usage de votre compte.** Vous êtes responsable de l'usage de votre compte. Si vous pensez qu'une autre personne l'utilise, signalez-le-nous via la page [Contact](?route=contact).
+
+## Règles de conduite {#conduite}
+
+Vous vous engagez à utiliser Discountry conformément à la loi et dans le respect des autres utilisateurs.
+
+**Il est interdit de publier :**
+
+- de la publicité ou de la promotion déguisée : un lieu se propose pour ses qualités, jamais contre une contrepartie ;
+- des propos injurieux, diffamatoires, haineux ou discriminatoires ;
+- des informations personnelles concernant d'autres personnes ;
+- un lieu qui n'existe pas, ou une information que vous savez fausse ;
+- un contenu sans rapport avec le lieu concerné ;
+- un contenu dont vous ne détenez pas les droits ;
+- une photo sur laquelle une personne est reconnaissable sans son accord.
+
+**Il est également interdit** de perturber le fonctionnement du site, par exemple en tentant d'accéder à des parties qui ne vous sont pas destinées ou en envoyant des contenus de façon automatisée.
+
+**En cas de non-respect** de ces règles, un contenu peut être refusé ou retiré, et l'accès à votre compte peut être restreint.
+
+## Proposer une pépite {#pepites}
+
+**Ce qu'est une pépite.** Un lieu a sa place sur Discountry s'il est réel, ouvert au public, et si un voyageur de passage aurait envie d'y aller. En cas de doute, une seule question : quelqu'un qui passe deux ou trois jours dans cette ville voudrait-il y aller ? Une pépite est un lieu de ce type, encore peu connu.
+
+**Comment proposer un lieu.** Tout membre connecté peut proposer une pépite depuis la page « Proposer une pépite ». Il indique :
+
+- obligatoirement : le nom du lieu, son adresse, sa ville, son type, au moins une photo, pourquoi il vaut le détour, et un conseil pour bien en profiter ;
+- s'il le souhaite : le quartier, les prix, les horaires et le lien vers le site officiel.
+
+**La vérification.** Une proposition n'est jamais publiée automatiquement. Elle reste invisible jusqu'à la décision d'un modérateur, qui vérifie que le lieu existe, qu'il ne s'agit pas de publicité et que le lieu respecte la règle ci-dessus.
+
+**La décision.**
+
+- Si la proposition est **validée**, la pépite est publiée avec la mention « proposé par » suivie de votre pseudo.
+- Si elle est **refusée**, la décision est toujours accompagnée d'un motif : doublon, lieu inexistant, publicité, lieu hors règle ou photos inadaptées.
+
+**Après la publication.** L'équipe de modération peut compléter ou corriger la fiche, y compris le texte que vous avez proposé. Une pépite peut aussi perdre son statut à la suite d'une décision de modération (voir « Modération »).
+
+## Modération {#moderation}
+
+**Le principe.** Le système repère, le modérateur décide. Les notes ne changent jamais seules le statut d'un lieu : elles peuvent seulement déclencher une alerte, qu'un modérateur examine. Les modérateurs sont des membres de confiance nommés par l'administrateur.
+
+**Les décisions possibles.**
+
+- Sur une **proposition** : la valider ou la refuser, avec un motif.
+- Sur un **contenu signalé** : le masquer ou le laisser en ligne.
+- Sur un **lieu en alerte** : lui laisser son statut, le lui retirer, ou lui attribuer la mention « piège signalé ».
+- Sur un **compte** : en cas d'abus, le suspendre pour une durée limitée. Pendant la suspension, il est impossible de se connecter au compte. En cas de manquement grave ou répété, l'administrateur peut fermer définitivement un compte.
+
+**Des décisions tracées et motivées.** Toute décision de modération est enregistrée dans un journal (son auteur, l'action, la date et le motif). Un refus ou une suspension est toujours accompagné d'un motif.
+
+**Contester une décision.** Vous pouvez écrire à l'équipe via la page [Contact](?route=contact), avec le motif « Une décision de modération ». Votre message sera lu, mais il ne garantit pas un réexamen de la décision.
+
+## Contenus et droits {#contenus}
+
+**Les contenus de Discountry.** Les textes rédigés par l'équipe, la sélection des lieux célèbres, le nom Discountry, son logo et son identité visuelle appartiennent à 404 Studios. Ils ne peuvent pas être réutilisés sans autorisation.
+
+**Vos contributions.** Vous restez propriétaire de vos photos et de vos textes. En les publiant, vous autorisez Discountry, gratuitement et sans exclusivité, à :
+
+- les stocker ;
+- les reproduire ;
+- les adapter techniquement (redimensionnement, recadrage, compression) ;
+- les diffuser aux visiteurs du site.
+
+Cette autorisation vaut uniquement pour leur affichage sur Discountry et pendant la durée de leur publication. Elle ne permet aucun usage commercial, aucune revente et aucune publication sur un autre support, réseaux sociaux compris. Votre pseudo accompagne vos photos.
+
+**Ce que vous garantissez.** En publiant un contenu, vous garantissez avoir le droit de le faire : c'est votre photo ou votre texte, et aucune personne n'y est reconnaissable sans son accord.
+
+**Demander le retrait d'un contenu.** Toute personne qui estime qu'un contenu porte atteinte à ses droits, notamment à son image, peut en demander le retrait via la page [Contact](?route=contact), avec le motif « Le retrait d'un contenu qui me concerne ». Chaque demande est examinée, et le contenu est retiré si l'atteinte est établie.
+
+**Les photos de tiers** utilisées par l'équipe sont créditées dans les [mentions légales](?route=mentions-legales).
+
+## Données personnelles {#donnees-personnelles}
+
+### Qui traite vos données
+
+Vos données personnelles sont traitées par 404 Studios, éditeur de Discountry. Pour toute question, écrivez-nous via la page [Contact](?route=contact), avec le motif « Mes données personnelles ».
+
+### Les données collectées
+
+- **Votre compte :** votre nom, votre prénom, votre pseudo, votre adresse e-mail, votre mot de passe (enregistré sous forme hachée, jamais en clair), votre avatar si vous en ajoutez un, la date de votre inscription et celle de votre dernière connexion.
+- **Vos contributions :** vos propositions de lieux et vos photos.
+- **Vos messages :** le nom, l'adresse e-mail, le motif et le texte des messages envoyés via la page Contact.
+- **La modération :** les décisions de modération qui vous concernent.
+
+### Pourquoi nous les utilisons
+
+| Utilisation | Base légale |
+| Créer et gérer votre compte, publier vos contributions | L'exécution des présentes conditions |
+| Modérer les contenus et assurer la sécurité du site | Notre intérêt légitime : garantir un guide fiable |
+| Répondre à vos messages | Notre intérêt légitime : traiter votre demande |
+
+Vos données ne servent à aucune publicité ni à aucun profilage, et elles ne sont jamais vendues. Si Discountry transmet un jour des statistiques à des tiers, elles seront uniquement anonymes et regroupées.
+
+### Qui y a accès
+
+Seuls les membres de l'équipe 404 Studios y ont accès, chacun selon son rôle (modération ou administration), ainsi que l'hébergeur du site, pour les besoins techniques. Elles ne sont communiquées à personne d'autre.
+
+### Combien de temps nous les conservons
+
+| Données | Durée de conservation |
+| Compte actif | Tant que le compte existe |
+| Compte inactif | Supprimé après 3 ans sans connexion, selon les modalités décrites dans « Supprimer votre compte » |
+| Messages envoyés via Contact | 1 an après leur réception |
+| Décisions de modération | 1 an après chaque décision |
+
+### Cookies
+
+Discountry n'utilise qu'un seul cookie : le cookie de session, strictement nécessaire pour rester connecté. Il est supprimé à la fermeture du navigateur. Aucun cookie publicitaire ni de mesure d'audience n'est utilisé, et les polices de caractères sont hébergées sur le site : naviguer sur Discountry ne transmet aucune donnée à un service tiers.
+
+### Vos droits
+
+Vous pouvez à tout moment :
+
+- **accéder** à vos données et en obtenir une copie ;
+- les **faire rectifier** si elles sont inexactes ;
+- les **faire effacer** ;
+- demander la **limitation** de leur traitement ;
+- vous **opposer** aux traitements fondés sur notre intérêt légitime ;
+- récupérer les données de votre compte et vos contributions dans un format réutilisable (**portabilité**).
+
+**Comment exercer ces droits.** Écrivez-nous via la page [Contact](?route=contact), avec le motif « Mes données personnelles », depuis l'adresse e-mail de votre compte, ou en l'indiquant dans votre message. Nous pouvons vous demander de confirmer votre identité. Nous vous répondons dans un délai d'un mois.
+
+**Une réclamation.** Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL ([www.cnil.fr](https://www.cnil.fr)).
+
+### Sécurité
+
+Votre mot de passe est enregistré sous forme hachée : personne, pas même l'équipe, ne peut le lire. Le cookie de session n'est pas accessible aux scripts de la page, et les échanges avec le site sont chiffrés.
+
+## Responsabilité {#responsabilite}
+
+**Des informations à vérifier.** Les informations pratiques (horaires, prix, adresses) sont données à titre indicatif et peuvent changer. Vérifiez-les auprès du lieu ou sur son site officiel avant de vous déplacer.
+
+**Les contributions des membres.** Elles sont publiées sous la responsabilité de leurs auteurs. La vérification d'une proposition par un modérateur ne garantit pas l'exactitude de chaque information.
+
+**Les sites tiers.** Les liens vers les sites officiels mènent vers des sites tiers, dont Discountry n'est pas responsable.
+
+## Évolution des conditions {#evolution}
+
+Ces conditions peuvent évoluer, notamment lorsque de nouvelles fonctionnalités sont ouvertes. La date de la dernière mise à jour figure en haut de cette page. Pour toute question, écrivez-nous via la page [Contact](?route=contact).
